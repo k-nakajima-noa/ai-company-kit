@@ -1,0 +1,903 @@
+{
+ "facts": {
+  "sells_online": "Webやアプリで、商品かサービスを有料で売る",
+  "to_consumers": "買う人に、仕事のためではなく買う個人が含まれる（個人で教室や店を営む人が、仕事のために買う場合は、事業者なので含めない）",
+  "subscription": "2回以上続く契約か、自動で更新される契約がある",
+  "collects_personal": "氏名、メールアドレスなど、個人が分かる情報を集める",
+  "shares_personal": "集めた個人の情報を、別の会社に渡すか、別の会社のサービスに保存する",
+  "stores_abroad": "個人の情報を、外国にある会社に渡すか、外国の会社のサービスに保存する",
+  "external_tags": "アクセス解析や広告など、見た人の端末から別の会社へ情報を送る仕組みを入れる",
+  "mediates_messages": "サービスを使う人どうしが、1対1か限られた人数でやり取りできる機能がある",
+  "runs_marketplace": "お客さんと、商品やサービスを売る別の事業者をつなぎ、その場で申し込みや契約ができるようにする",
+  "public_posts": "サービスを使う人が、文章や画像を公開できる",
+  "sends_ads_by_mail": "宣伝を含むメールかショートメッセージを送る",
+  "advertises": "広告、投稿、紹介ページで、自分たちの商品をすすめる",
+  "asks_others_to_promote": "他人に、報酬や商品を渡して紹介してもらう",
+  "hires_individuals": "個人か、従業員のいない1人だけの会社に、仕事（デザイン、動画、紹介、開発など）をお金を払って頼む",
+  "sells_points": "先にお金を払ってもらい、後で使えるポイント、コイン、回数券を売る",
+  "holds_money_for_others": "サービスを使う人どうしの代金を預かるか、送金を仲立ちする",
+  "sells_used_goods": "中古品を買い取って売るか、売買を仲立ちする",
+  "health_claims": "体の状態、病気、美容、栄養への効き目を伝える",
+  "uses_others_works": "他人の文章、画像、音楽、データ、商標を使う",
+  "regulated_field": "医療、金融、法律、税務、不動産、旅行、職業紹介、酒類、食品のどれかに関わる",
+  "handles_entrusted": "お客さんから預かった、別の人の情報を扱う（例：予約を受ける店から預かる、予約した人の名前と連絡先）",
+  "children": "未成年、特に15歳以下の子どもの情報を集めるか、子どもがサービスを使う",
+  "collects_sensitive": "病歴、健康診断の結果、障害、信条、犯罪の経歴など、特に配慮が要る個人の情報を集める",
+  "long_lessons": "エステ、美容医療、語学教室、家庭教師、学習塾、パソコン教室、結婚相手の紹介のどれかを、期間を決めて有料で提供する（オンラインも含む）",
+  "gives_prizes": "買った人、登録した人、来た人に、おまけ、抽選の賞品、紹介のお礼などを渡す"
+ },
+ "laws": [
+  {
+   "id": "tokusho",
+   "name": "特定商取引法（通信販売）",
+   "when": {
+    "all": [
+     "sells_online"
+    ]
+   },
+   "url": "https://www.no-trouble.caa.go.jp/what/mailorder/",
+   "checked": "2026-12-25",
+   "duties": [
+    {
+     "id": "exempt",
+     "text": "買う人の全てが、営業のために契約する相手なら、適用除外（第26条第1項第1号）に当たるかを資料で確かめる。1人でもそうでない人が買えるなら、下の対応を全て行う",
+     "na": true
+    },
+    {
+     "id": "display",
+     "text": "広告に次を表示する：価格と送料、そのほかに必要なお金、支払いの時期と方法、引渡しの時期、申込みの期間があるときはその期間、返品と解約の条件、事業者の氏名・住所・電話番号（個人は、屋号だけでなく戸籍上の氏名）、法人なら代表者か通信販売の責任者の氏名、商品が契約と合わないときの責任に定めがあるならその内容、動作環境、数量などの特別な条件、広告メールを送るならそのメールアドレス",
+     "na": true
+    },
+    {
+     "id": "confirm",
+     "text": "申込みの最終確認画面に、分量、価格、支払いの時期と方法、引渡しの時期、申込みの期間、撤回と解除の条件を表示する",
+     "na": true
+    },
+    {
+     "id": "omit",
+     "text": "氏名、住所、電話番号などの表示を省くなら、請求されたら遅滞なく書面かメールで渡すことを広告に書き、申込みを決める前に届くように渡せる体制を用意する。返品の条件、申込みの期間、動作環境、続く契約の条件は省けない",
+     "na": true
+    }
+   ],
+   "display": "tokusho"
+  },
+  {
+   "id": "tokusho-renewal",
+   "name": "特定商取引法（続く契約、自動更新）",
+   "when": {
+    "all": [
+     "sells_online",
+     "subscription"
+    ]
+   },
+   "url": "https://www.no-trouble.caa.go.jp/qa/advertising.html",
+   "checked": "2026-12-25",
+   "duties": [
+    {
+     "id": "repeat",
+     "text": "解約の連絡がない限り続く契約であること、各回の金額と支払いの時期、解約の条件を、広告と最終確認画面に表示する。期間の定めがなければ、半年分か1年分の金額を「目安」と分かる形で示す。始めの期間が決まっていて自動更新なら、始めの期間の総額と、更新の後の目安を分けて示す（消費者庁のQ&A Q21）",
+     "na": true
+    }
+   ],
+   "display": "tokusho"
+  },
+  {
+   "id": "consumer-contract",
+   "name": "消費者契約法",
+   "when": {
+    "all": [
+     "sells_online",
+     "to_consumers"
+    ]
+   },
+   "url": "https://www.caa.go.jp/policies/policy/consumer_system/consumer_contract_act/annotations/assets/consumer_system_cms203_230915_12.pdf",
+   "checked": "2026-12-26",
+   "duties": [
+    {
+     "id": "terms",
+     "text": "利用規約に、こちらの責任を全て免除する条項、わざとか重い過失の責任を一部でも免除する条項、解約の権利を奪う条項を入れない。どれも無効になる（第8条、第8条の2）"
+    },
+    {
+     "id": "clear",
+     "text": "責任の上限を決めるなら、軽い過失のときだけに当てはまることを文で書く。「法律上許される限り」「法令に反しない限り」とだけ書いた条項は無効になる（第8条第3項）。例：「わざとか重い過失がある場合を除き、受け取った料金の総額を上限として賠償します」",
+     "na": true
+    },
+    {
+     "id": "fee",
+     "text": "解約料、キャンセル料、違約金を取るなら、同じ種類の契約の解約で、こちらに平均して生じる損害の額までにする。超える部分は無効になる（第9条第1項第1号）。金額の計算を記録に残す（消費者庁の資料 https://www.caa.go.jp/policies/policy/consumer_system/meeting_materials/assets/consumer_system_cms101_231211_05.pdf ）",
+     "na": true
+    }
+   ],
+   "display": "terms"
+  },
+  {
+   "id": "terms-change",
+   "name": "民法（定型約款の変更）",
+   "when": {
+    "all": [
+     "sells_online"
+    ]
+   },
+   "url": "https://www.moj.go.jp/content/001289629.pdf",
+   "checked": "2026-12-26",
+   "duties": [
+    {
+     "id": "clause",
+     "text": "利用規約に、どんなときに、どう知らせて変えるかを具体的に書く。「都合により変更することがあります」とだけ書いても、自由に変えられるわけではない"
+    },
+    {
+     "id": "notice",
+     "text": "規約を変えるときは、始まる日、変えること、変えた後の内容を、インターネットなどで知らせる。お客さん全体の利益になる変更でなければ、始まる日より前に知らせないと効力が生じない（第548条の4）。値上げは、これに当たる。消費者には個別に知らせることを求める改正が検討されているため、公開の時点の決まりを確かめる",
+     "na": true
+    }
+   ],
+   "display": "terms"
+  },
+  {
+   "id": "continuous",
+   "name": "特定商取引法（特定継続的役務提供）",
+   "when": {
+    "all": [
+     "long_lessons",
+     "to_consumers"
+    ]
+   },
+   "url": "https://www.no-trouble.caa.go.jp/what/continuousservices/",
+   "checked": "2026-12-26",
+   "duties": [
+    {
+     "id": "which",
+     "text": "当てはまるかを決める：エステと美容医療は1か月、ほかは2か月を超える期間で、入会金や教材を含む総額が5万円を超えるもの。当てはまらない期間か金額にする案と比べる"
+    },
+    {
+     "id": "papers",
+     "text": "当てはまるなら、契約の前に概要の書面、契約の後に契約の書面を渡す。書く項目と、電子で渡すときの承諾の取り方を資料で確かめる",
+     "na": true
+    },
+    {
+     "id": "cancel",
+     "text": "当てはまるなら、契約の書面を受け取った日から8日間のクーリング・オフと、その後の中途解約に応じる。中途解約で請求できる金額には、種類ごとに上限がある",
+     "na": true
+    }
+   ]
+  },
+  {
+   "id": "appi-collect",
+   "name": "個人情報保護法（集める）",
+   "when": {
+    "all": [
+     "collects_personal"
+    ]
+   },
+   "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/",
+   "checked": "2026-12-25",
+   "duties": [
+    {
+     "id": "purpose",
+     "text": "入力画面で、送信より前に利用目的を明示する（第21条第2項）"
+    },
+    {
+     "id": "safety",
+     "text": "漏えいを防ぐ措置をとる（第23条）"
+    },
+    {
+     "id": "public",
+     "text": "事業者の氏名・住所、利用目的、開示や削除の請求への応じ方、安全管理の措置、苦情の申出先を、情報を集めた相手が知ることのできる状態に置く（第32条第1項）"
+    },
+    {
+     "id": "leak",
+     "text": "1,000人を超える漏えい、不正な目的による漏えい、財産的被害のおそれがある漏えい、要配慮個人情報の漏えいは、知ってから3〜5日以内に個人情報保護委員会へ最初の報告をし、30日以内（不正な目的なら60日以内）に続きを報告し、情報を集めた相手にも知らせる（第26条）。その手順を用意する"
+    },
+    {
+     "id": "ai",
+     "text": "個人情報を生成AIに読ませる（問い合わせの回答をAIが作る場合を含む）なら、集めるときに示した利用目的の範囲内にし、AIの会社が入力を学習に使わない設定と契約かを確かめて記録に書く。できるだけ、隠してから読ませる（委員会の資料 https://www.ppc.go.jp/all_fad_index/fad2-3-3-q1/ ）"
+    },
+    {
+     "id": "amend",
+     "text": "令和8年法律第56号（2026年7月17日公布）の改正に備える。罰則の一部は2027年1月17日、課徴金、16歳未満の情報、委託先の義務などの大部分は公布から2年以内に政令で決める日に始まる。施行日と、公開の時点で始まっている決まりを、委員会の資料で確かめて記録に書く"
+    }
+   ],
+   "display": "privacy"
+  },
+  {
+   "id": "appi-share",
+   "name": "個人情報保護法（渡す・委託する）",
+   "when": {
+    "all": [
+     "collects_personal",
+     "shares_personal"
+    ]
+   },
+   "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/",
+   "checked": "2026-12-25",
+   "duties": [
+    {
+     "id": "entrust",
+     "text": "委託先を選び、契約し、取扱いの状況を把握する（第25条）"
+    },
+    {
+     "id": "consent",
+     "text": "委託に当たらない提供は、先に、情報を集めた相手の同意を得る（第27条）。渡した記録を作って残す（第29条）",
+     "na": true
+    }
+   ]
+  },
+  {
+   "id": "appi-abroad",
+   "name": "個人情報保護法（外国への提供）",
+   "when": {
+    "all": [
+     "collects_personal",
+     "stores_abroad"
+    ]
+   },
+   "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_offshore",
+   "checked": "2026-12-25",
+   "duties": [
+    {
+     "id": "which",
+     "text": "外国にある第三者への提供に当たるかを、渡す相手ごとに調べる（第28条）。クラウドの会社が個人データを取り扱わない契約で、アクセスの制限があれば、提供に当たらない場合がある（委員会のQ&A 7-53）"
+    },
+    {
+     "id": "consent",
+     "text": "当たる場合は、情報を集めた相手の同意を得るか、相当する措置を続けられる体制の会社かを確かめる",
+     "na": true
+    },
+    {
+     "id": "country",
+     "text": "外国の会社や外国のサーバーに置く場合は、その国の名前と、講じた対応を、情報を集めた相手が知ることのできる状態に置く（委員会のQ&A 10-25）"
+    }
+   ]
+  },
+  {
+   "id": "appi-entrusted",
+   "name": "個人情報保護法（預かる）",
+   "when": {
+    "all": [
+     "handles_entrusted"
+    ]
+   },
+   "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/",
+   "checked": "",
+   "duties": [
+    {
+     "id": "contract",
+     "text": "お客さんから預かる情報の範囲、使い方、消し方、別の会社への再委託を、利用規約か契約に書く"
+    },
+    {
+     "id": "only",
+     "text": "預かった情報を、頼まれた目的のほかに使わない"
+    },
+    {
+     "id": "report",
+     "text": "漏えいが起きたとき、預けたお客さんへ、分かっていることを速やかに知らせる手順を用意する。報告の義務があるお客さんへ知らせれば、こちらから個人情報保護委員会への報告と、情報の持ち主への通知は免除される（第26条第1項ただし書。委員会のQ&A https://www.ppc.go.jp/all_fad_index/fad2-1-2-q2/ ）"
+    }
+   ],
+   "display": "terms"
+  },
+  {
+   "id": "appi-sensitive",
+   "name": "個人情報保護法（特に配慮が要る情報）",
+   "when": {
+    "all": [
+     "collects_sensitive"
+    ]
+   },
+   "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/",
+   "checked": "",
+   "duties": [
+    {
+     "id": "consent",
+     "text": "先に、情報を集める相手の同意を得てから集める（第20条第2項）。集めなくても商品が成り立つなら、集めない"
+    },
+    {
+     "id": "noshare",
+     "text": "同意のない提供を行わない。後から断れる仕組みを用意しても、同意の代わりにならない（第27条第2項）"
+    }
+   ]
+  },
+  {
+   "id": "children",
+   "name": "未成年への対応（個人情報保護法、民法）",
+   "when": {
+    "all": [
+     "children"
+    ]
+   },
+   "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/",
+   "checked": "",
+   "duties": [
+    {
+     "id": "consent",
+     "text": "今の決まりと、改正法で16歳未満の情報に保護者の関わりが求められる点の両方を、委員会の資料で確かめ、保護者の同意を得る年齢と方法を決める",
+     "na": true
+    },
+    {
+     "id": "cancel",
+     "text": "未成年の契約は取り消されることがある（民法第5条）。保護者の同意を確かめる方法を決める",
+     "na": true
+    }
+   ]
+  },
+  {
+   "id": "telecom-tags",
+   "name": "電気通信事業法（外部送信）",
+   "when": {
+    "all": [
+     "external_tags"
+    ]
+   },
+   "url": "https://www.soumu.go.jp/main_sosiki/joho_tsusin/d_syohi/gaibusoushin_kiritsu.html",
+   "checked": "2026-12-25",
+   "duties": [
+    {
+     "id": "target",
+     "text": "対象の事業かを確かめる。SNS、検索、ニュースなどの情報提供は対象の例。自社商品の販売だけのサイトと、会社や個人のブログは対象外"
+    },
+    {
+     "id": "notice",
+     "text": "対象なら、送る情報、送り先の名前、利用目的を、日本語で分かりやすく公表する（通知、同意、断れる仕組みを選ぶ方法もある）",
+     "na": true
+    }
+   ]
+  },
+  {
+   "id": "telecom-entry",
+   "name": "電気通信事業法（届出）",
+   "when": {
+    "all": [
+     "mediates_messages"
+    ]
+   },
+   "url": "https://www.soumu.go.jp/menu_seisaku/ictseisaku/denkitsushin_suishin/tetsuzuki/",
+   "checked": "2026-12-25",
+   "duties": [
+    {
+     "id": "mediate",
+     "text": "他人の通信の媒介に当たるかを、参入マニュアル追補版の事例で調べる"
+    },
+    {
+     "id": "filing",
+     "text": "当たる場合は、始める前に届出か登録をする。手続きは本人が行う",
+     "na": true
+    }
+   ]
+  },
+  {
+   "id": "mail",
+   "name": "特定電子メール法",
+   "when": {
+    "all": [
+     "sends_ads_by_mail"
+    ]
+   },
+   "url": "https://www.soumu.go.jp/main_sosiki/joho_tsusin/d_syohi/pdf/m_mail_pamphlet.pdf",
+   "checked": "2026-12-25",
+   "duties": [
+    {
+     "id": "consent",
+     "text": "先に同意した人だけに送る。取引関係のある人や、名刺を渡した人への例外は、有料の商品をすすめるメール（通信販売の広告）では使えない。アドレスを公表している事業者への例外は、広告を断る記載がないときだけ"
+    },
+    {
+     "id": "sender",
+     "text": "送る人の名前か名称、配信を断れることと断る先（メールアドレスかURL）を本文に表示する。送る人の住所と、苦情や問い合わせの受付先は、本文か、本文から開けるページに表示する"
+    },
+    {
+     "id": "log",
+     "text": "同意の記録（だれが、いつ、どの画面で同意したか）を、有料の商品をすすめるメールなら最後に送った日から3年間、ほかは1か月間残す。特定電子メール法の措置命令を受けたときは1年間。断った人の記録も同じ期間残し、断った人には送らない"
+    },
+    {
+     "id": "tokusho-mail",
+     "text": "通信販売の広告に当たるメールは、特定商取引法の電子メール広告の決まりにも当たるかを確かめる",
+     "na": true
+    }
+   ]
+  },
+  {
+   "id": "keihyo",
+   "name": "景品表示法",
+   "when": {
+    "any": [
+     "advertises",
+     "asks_others_to_promote"
+    ]
+   },
+   "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/",
+   "checked": "2026-12-25",
+   "duties": [
+    {
+     "id": "d1",
+     "text": "品質、価格、実績を、事実より良く見せない。根拠となる資料を表示の前に用意する"
+    },
+    {
+     "id": "d2",
+     "text": "広告だと分からない表示をしない。他人に頼んだ紹介にも、広告と分かる表示を付けてもらう"
+    }
+   ]
+  },
+  {
+   "id": "freelance",
+   "name": "フリーランス・事業者間取引適正化等法",
+   "when": {
+    "all": [
+     "hires_individuals"
+    ]
+   },
+   "url": "https://www.jftc.go.jp/fllaw_limited/fllaw_qa.html",
+   "checked": "2026-12-26",
+   "duties": [
+    {
+     "id": "terms",
+     "text": "頼んだらすぐに、仕事の内容、報酬の額、支払いの期日、双方の名前、頼んだ日、受け取る日と場所を、書面かメールなどで示す（第3条）。頼む側に従業員がいなくても必要で、電話や口頭では足りない"
+    },
+    {
+     "id": "more",
+     "text": "頼む側に従業員か2人以上の役員がいる場合に加わる義務（60日以内の支払い、一方的な減額や受け取りの拒否の禁止など）が、当てはまるかを資料で確かめる",
+     "na": true
+    }
+   ]
+  },
+  {
+   "id": "prizes",
+   "name": "景品表示法（景品の限度額）",
+   "when": {
+    "all": [
+     "gives_prizes"
+    ]
+   },
+   "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/premium_regulation",
+   "checked": "2026-12-26",
+   "duties": [
+    {
+     "id": "lottery",
+     "text": "抽選や優劣で渡すなら、1つの最高額は、取引の価額が5,000円未満ならその20倍、5,000円以上なら10万円まで。総額は、対象の売上の予定の2%まで",
+     "na": true
+    },
+    {
+     "id": "everyone",
+     "text": "もれなく渡すなら、取引の価額が1,000円未満なら200円、1,000円以上ならその10分の2まで。買うことを条件にせず来た人に渡す場合は、取引の価額を原則100円として数える。値引きと、無料の見本は対象の外になることを、資料で確かめる",
+     "na": true
+    }
+   ]
+  },
+  {
+   "id": "prepaid",
+   "name": "資金決済法（前払い）",
+   "when": {
+    "all": [
+     "sells_points"
+    ]
+   },
+   "url": "https://lfb.mof.go.jp/kantou/kinyuu/pagekthp00400036.html",
+   "checked": "2026-12-26",
+   "duties": [
+    {
+     "id": "six-months",
+     "text": "使える期間が発行の日から6か月以内なら、適用除外（第4条）になる。期間を画面に書き、期間の後に実際に使えないようにする。期間の後も使えると、適用を受ける",
+     "na": true
+    },
+    {
+     "id": "d1",
+     "text": "自分のサービスだけで使えるものは、3月31日か9月30日の未使用残高（全ての種類の合計）が初めて1,000万円を超えたら、翌日から2か月以内に届け出て、残高の2分の1以上のお金を供託するか、銀行などと保全の契約を結ぶ",
+     "na": true
+    },
+    {
+     "id": "d2",
+     "text": "ほかの会社の支払いにも使えるものは、始める前に登録が必要。公開の前の段階では、この形を避ける",
+     "na": true
+    }
+   ]
+  },
+  {
+   "id": "transfer",
+   "name": "資金決済法・銀行法（送金）",
+   "when": {
+    "all": [
+     "holds_money_for_others"
+    ]
+   },
+   "url": "https://www.fsa.go.jp/news/r7/sonota/20260522/04.pdf",
+   "checked": "",
+   "duties": [
+    {
+     "id": "d1",
+     "text": "送金の業務（為替取引）に当たり、登録か免許が必要かを、金融庁の資料で調べる。個人が受け取るお金の立て替えや仲立ちと、国をまたぐ収納代行は、当たる場合がある",
+     "na": true
+    },
+    {
+     "id": "d2",
+     "text": "自分で預からず、決済サービスの事業者向けの仕組みに任せる案と比べる",
+     "na": true
+    }
+   ]
+  },
+  {
+   "id": "kobutsu",
+   "name": "古物営業法",
+   "when": {
+    "all": [
+     "sells_used_goods"
+    ]
+   },
+   "url": "https://www.npa.go.jp/laws/notification/seian/seiki/20260514kobutsukaishaku.pdf",
+   "checked": "",
+   "duties": [
+    {
+     "id": "d1",
+     "text": "許可か届出が必要かを、警察の資料で調べる。手続きは本人が行う",
+     "na": true
+    }
+   ]
+  },
+  {
+   "id": "yakki",
+   "name": "医薬品医療機器等法・健康増進法",
+   "when": {
+    "all": [
+     "health_claims"
+    ]
+   },
+   "url": "https://www.mhlw.go.jp/kinkyu/diet/dl/kanshishidou.pdf",
+   "checked": "",
+   "duties": [
+    {
+     "id": "d1",
+     "text": "効き目をうたえる商品かを、厚生労働省の資料で調べる",
+     "na": true
+    },
+    {
+     "id": "d2",
+     "text": "承認のない商品では、病気の治療や予防、体の変化の表現を使わない"
+    }
+   ]
+  },
+  {
+   "id": "torihiki-dpf",
+   "name": "取引デジタルプラットフォーム消費者保護法",
+   "when": {
+    "all": [
+     "runs_marketplace",
+     "to_consumers"
+    ]
+   },
+   "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms101_231109_02.pdf",
+   "checked": "2026-12-26",
+   "duties": [
+    {
+     "id": "effort",
+     "text": "買う人が売り手と連絡を取れるようにする、苦情を受けたら売り手の表示を調べる、必要なときに売り手の身元の情報を求める、の3つに努め、その内容を公開する（第3条。努力義務）"
+    },
+    {
+     "id": "disclose",
+     "text": "1万円を超えるお金の請求のために、買う人から売り手の情報の開示を求められたときの受け付け方と、売り手への意見の聞き方を決める（第5条）"
+    }
+   ]
+  },
+  {
+   "id": "jouhou-pf",
+   "name": "情報流通プラットフォーム対処法",
+   "when": {
+    "any": [
+     "public_posts"
+    ]
+   },
+   "url": "https://www.soumu.go.jp/main_sosiki/joho_tsusin/d_syohi/ihoyugai.html",
+   "checked": "2026-12-25",
+   "duties": [
+    {
+     "id": "remove",
+     "text": "投稿で権利を侵害されたという申し出を受ける窓口と、確かめて消す手順を用意する。要件を満たせば、消したことと消さなかったことの賠償の責任が制限される"
+    },
+    {
+     "id": "disclose",
+     "text": "投稿した人の情報の開示を求められたときの手順を用意する。どの情報を開示する対象にするかを、総務省の資料で確かめる"
+    }
+   ]
+  },
+  {
+   "id": "copyright",
+   "name": "著作権法・商標法",
+   "when": {
+    "any": [
+     "uses_others_works",
+     "public_posts"
+    ]
+   },
+   "url": "https://www.bunka.go.jp/",
+   "checked": "",
+   "duties": [
+    {
+     "id": "d1",
+     "text": "使うものごとに、権利者、許諾の条件、商用で使えるかを記録する",
+     "na": true
+    },
+    {
+     "id": "d2",
+     "text": "サービスを使う人が公開できるなら、権利侵害の申し出を受けて消す手順を用意する",
+     "na": true
+    }
+   ]
+  },
+  {
+   "id": "trademark",
+   "name": "商標法（事業の名前）",
+   "when": {
+    "always": true
+   },
+   "url": "https://www.j-platpat.inpit.go.jp/",
+   "checked": "",
+   "duties": [
+    {
+     "id": "d1",
+     "text": "事業の名前と同じか似た商標が、同じ分野で登録されていないかを J-PlatPat で調べる"
+    }
+   ]
+  },
+  {
+   "id": "field",
+   "name": "分野ごとの許可と資格",
+   "when": {
+    "all": [
+     "regulated_field"
+    ]
+   },
+   "url": "https://laws.e-gov.go.jp/",
+   "checked": "",
+   "duties": [
+    {
+     "id": "d1",
+     "text": "その業務に必要な許可、登録、資格を、所管する省庁の資料で調べる",
+     "na": true
+    },
+    {
+     "id": "d2",
+     "text": "資格のある人しかできない行為を、サービスとAIの回答が行わないようにする",
+     "na": true
+    }
+   ]
+  }
+ ],
+ "displays": {
+  "tokusho": {
+   "title": "特定商取引法に基づく表記",
+   "fields": [
+    {
+     "key": "seller",
+     "label": "販売する人の氏名",
+     "hint": "個人なら戸籍上の氏名。屋号だけでは足りない",
+     "may_omit": true
+    },
+    {
+     "key": "rep",
+     "label": "代表者か、通信販売の責任者の氏名",
+     "hint": "法人だけ。個人なら「個人で運営しています」",
+     "may_omit": true
+    },
+    {
+     "key": "address",
+     "label": "住所",
+     "hint": "",
+     "may_omit": true
+    },
+    {
+     "key": "phone",
+     "label": "電話番号",
+     "hint": "",
+     "may_omit": true
+    },
+    {
+     "key": "email",
+     "label": "メールアドレス",
+     "hint": "",
+     "may_omit": false
+    },
+    {
+     "key": "price",
+     "label": "販売価格",
+     "hint": "「月額980円（税込み）」のように、税込みの金額",
+     "may_omit": false
+    },
+    {
+     "key": "extra",
+     "label": "価格のほかに必要なお金",
+     "hint": "通信料、送料、手数料。ないなら「ありません」",
+     "may_omit": false
+    },
+    {
+     "key": "pay_how",
+     "label": "支払いの方法",
+     "hint": "実際に使える方法だけ",
+     "may_omit": false,
+     "proof": true
+    },
+    {
+     "key": "pay_when",
+     "label": "支払いの時期",
+     "hint": "",
+     "may_omit": false
+    },
+    {
+     "key": "renewal",
+     "label": "続く契約の条件",
+     "hint": "解約の連絡がない限り続くこと、各回の金額と支払いの日、半年分か1年分の金額の目安",
+     "may_omit": false,
+     "when": "subscription",
+     "proof": true
+    },
+    {
+     "key": "deliver",
+     "label": "使い始められる時期",
+     "hint": "",
+     "may_omit": false
+    },
+    {
+     "key": "period",
+     "label": "申込みの期間",
+     "hint": "期間がなければ「期間の定めはありません」",
+     "may_omit": false
+    },
+    {
+     "key": "cancel",
+     "label": "解約と返金",
+     "hint": "いつまでに、どの画面から、どうすれば解約でき、返金があるか",
+     "may_omit": false,
+     "proof": true
+    },
+    {
+     "key": "defect",
+     "label": "商品が契約と合わないときの責任",
+     "hint": "決めた内容。特別に決めていなければ「法律の定めのとおりに対応します」",
+     "may_omit": false
+    },
+    {
+     "key": "env",
+     "label": "動作環境",
+     "hint": "動くOSとブラウザの名前",
+     "may_omit": false
+    },
+    {
+     "key": "limit",
+     "label": "数量などの特別な条件",
+     "hint": "なければ「ありません」",
+     "may_omit": false
+    }
+   ]
+  },
+  "privacy": {
+   "title": "プライバシーポリシー",
+   "fields": [
+    {
+     "key": "who",
+     "label": "情報を扱う事業者の氏名と住所",
+     "hint": "",
+     "may_omit": true
+    },
+    {
+     "key": "what",
+     "label": "集める情報",
+     "hint": "項目を全て。入力してもらうものと、自動で記録するもの",
+     "may_omit": false
+    },
+    {
+     "key": "why",
+     "label": "利用目的",
+     "hint": "項目ごとに、何のために使うか",
+     "may_omit": false
+    },
+    {
+     "key": "share",
+     "label": "別の会社への提供と委託",
+     "hint": "渡す会社、渡す情報、目的。渡さないなら「渡しません」",
+     "may_omit": false
+    },
+    {
+     "key": "country",
+     "label": "外国の会社やサーバーに置く場合の国の名前と対応",
+     "hint": "なければ「置いていません」",
+     "may_omit": false
+    },
+    {
+     "key": "cookie",
+     "label": "アクセス解析などの外部への送信",
+     "hint": "送る情報、送り先、目的。なければ「ありません」",
+     "may_omit": false
+    },
+    {
+     "key": "safety",
+     "label": "安全管理の措置",
+     "hint": "",
+     "may_omit": false
+    },
+    {
+     "key": "keep",
+     "label": "保存する期間と消し方",
+     "hint": "情報の種類ごとの期間",
+     "may_omit": false,
+     "proof": true
+    },
+    {
+     "key": "request",
+     "label": "開示、訂正、削除などの請求の方法",
+     "hint": "どこから、どうすれば請求できるか",
+     "may_omit": false,
+     "proof": true
+    },
+    {
+     "key": "contact",
+     "label": "問い合わせと苦情の窓口",
+     "hint": "メールアドレスか、フォームのアドレス",
+     "may_omit": false
+    }
+   ]
+  },
+  "terms": {
+   "title": "利用規約",
+   "fields": [
+    {
+     "key": "service",
+     "label": "提供するもの",
+     "hint": "商品の事実（product.json）にあることだけ",
+     "may_omit": false
+    },
+    {
+     "key": "price",
+     "label": "料金と支払い",
+     "hint": "無料なら「無料です」",
+     "may_omit": false,
+     "proof": true
+    },
+    {
+     "key": "renewal",
+     "label": "契約の期間と更新",
+     "hint": "続く契約なら、解約の連絡がない限り続くこと",
+     "may_omit": false,
+     "when": "subscription",
+     "proof": true
+    },
+    {
+     "key": "cancel",
+     "label": "解約と返金",
+     "hint": "どの画面から、いつ終わり、返金があるか",
+     "may_omit": false,
+     "proof": true
+    },
+    {
+     "key": "forbidden",
+     "label": "してはいけないこと",
+     "hint": "",
+     "may_omit": false
+    },
+    {
+     "key": "entrusted",
+     "label": "お客さんから預かる情報",
+     "hint": "預かる範囲、使い方、消し方、別の会社への再委託、漏えいしたときの知らせ方。預からないなら「預かりません」",
+     "may_omit": false
+    },
+    {
+     "key": "stop",
+     "label": "止まったときと終了するとき",
+     "hint": "知らせる方法と時期、払ったお金の扱い",
+     "may_omit": false
+    },
+    {
+     "key": "liability",
+     "label": "こちらの責任の範囲",
+     "hint": "全てを免除する文と、わざとか重い落ち度の責任を免除する文は、消費者との契約では無効になる",
+     "may_omit": false
+    },
+    {
+     "key": "change",
+     "label": "規約を変えるとき",
+     "hint": "いつ、どう知らせるか",
+     "may_omit": false
+    },
+    {
+     "key": "contact",
+     "label": "問い合わせの窓口",
+     "hint": "メールアドレスか、フォームのアドレス",
+     "may_omit": false
+    }
+   ]
+  }
+ }
+}

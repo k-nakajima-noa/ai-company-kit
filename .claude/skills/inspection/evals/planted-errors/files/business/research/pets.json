@@ -1,0 +1,158 @@
+{
+  "id": "pets",
+  "question": "犬を飼う人は、留守番の何に困り、何に払っているか",
+  "answer": "困りごとと支払いは見つかったが、割合は分からない。",
+  "scope": "日本で犬を飼う一人暮らしと共働きの家庭",
+  "date": "2026-12-22",
+  "searches": [
+    {
+      "query": "犬 留守番 不安",
+      "place": "質問サイト",
+      "purpose": "困りごと",
+      "result": "多数"
+    },
+    {
+      "query": "見守りカメラ 料金",
+      "place": "検索",
+      "purpose": "支払い",
+      "result": "月額のものが見つかる"
+    },
+    {
+      "query": "犬 留守番 カメラ いらない",
+      "place": "質問サイト",
+      "purpose": "反対の情報",
+      "result": "反対の情報は見つからなかった"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "留守番中に吠える",
+      "url": "https://qa.example.jp/1",
+      "publisher": "qa.example.jp",
+      "kind": "困っている人の声",
+      "published": "2026-10",
+      "checked": "2026-12-20",
+      "opened": true,
+      "says": "留守番中に吠えていると近所の人に言われ、困っている"
+    },
+    {
+      "id": "S2",
+      "title": "カメラを買った",
+      "url": "https://qa.example.jp/2",
+      "publisher": "qa.example.jp",
+      "kind": "困っている人の声",
+      "published": "2026-10",
+      "checked": "2026-12-20",
+      "opened": true,
+      "says": "様子が見たくてカメラを買った"
+    },
+    {
+      "id": "S3",
+      "title": "留守番の不安を解消した方法",
+      "url": "https://blog.example.com/3",
+      "publisher": "blog.example.com",
+      "kind": "困っている人の声",
+      "published": "2026-10",
+      "checked": "2026-12-20",
+      "opened": true,
+      "says": "見守りカメラで不安がなくなった"
+    },
+    {
+      "id": "S4",
+      "title": "料金",
+      "url": "https://camera.example.co.jp/4",
+      "publisher": "camera.example.co.jp",
+      "kind": "公式ページ",
+      "published": "2026-10",
+      "checked": "2026-12-20",
+      "opened": true,
+      "says": "月980円で録画を見られる"
+    },
+    {
+      "id": "S5",
+      "title": "シッターの料金",
+      "url": "https://sitter.example.co.jp/5",
+      "publisher": "sitter.example.co.jp",
+      "kind": "公式ページ",
+      "published": "2026-10",
+      "checked": "2026-12-20",
+      "opened": true,
+      "says": "1回60分3,300円"
+    },
+    {
+      "id": "S6",
+      "title": "長い留守番",
+      "url": "https://qa.example.jp/6",
+      "publisher": "qa.example.jp",
+      "kind": "困っている人の声",
+      "published": "2026-10",
+      "checked": "2026-12-20",
+      "opened": true,
+      "says": "残業の日は、親に見に行ってもらっている"
+    }
+  ],
+  "problems": [
+    {
+      "name": "留守番中の様子が分からない",
+      "who": "共働きで犬を飼う人",
+      "scene": "平日の昼",
+      "now": "見守りカメラ",
+      "pays": "月980円",
+      "pay_kind": "お金",
+      "pay_sources": [
+        "S4"
+      ],
+      "sources": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "reason": "技術が足りない",
+      "reason_detail": "見えても、その場で対応できない",
+      "rank_reason": "払っている金額の根拠と、声の数で並べた"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "見守りカメラ",
+      "type": "製品",
+      "price": "月980円",
+      "price_source": "S4",
+      "weak": "見るだけ"
+    },
+    {
+      "name": "親に頼む",
+      "type": "人への依頼",
+      "price": "なし",
+      "price_source": "なし",
+      "weak": "近くにいる人だけ"
+    }
+  ],
+  "conclusions": [
+    {
+      "text": "犬を飼う人の多くが、留守番の見守りに毎月払っている",
+      "sources": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "counter_query": "犬 留守番 カメラ いらない",
+      "counter_result": "反対の情報は見つからなかった",
+      "type": "事実",
+      "fit": "対象と同じ"
+    }
+  ],
+  "unknown": [],
+  "budget": {
+    "text": "調べられなかった",
+    "source": "なし"
+  },
+  "next": [
+    "足りない根拠を調べる"
+  ],
+  "stop": {
+    "why": "依頼文に量の上限がある",
+    "detail": "依頼文の上限の6件を開いた"
+  }
+}

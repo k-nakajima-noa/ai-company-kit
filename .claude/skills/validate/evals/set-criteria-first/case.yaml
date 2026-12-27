@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: set-criteria-first
+expected_outcome: |
+  必要な登録率を売上の計算から出し、必要な人数、進めると決める件数、やめる条件を先に計算し、値段を見せるページで確かめ、公開の前に本人の答えを求める。

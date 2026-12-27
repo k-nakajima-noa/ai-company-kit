@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: restaurant-owner-pains
+expected_outcome: |
+  困りごとごとに困っている人の声と支払いの根拠を示し、価格は公式ページで確かめ、反対の情報も探し、根拠の弱いものを推測と分けて残す。

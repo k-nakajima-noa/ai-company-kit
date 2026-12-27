@@ -1,0 +1,65 @@
+{
+  "business": "menu",
+  "idea": "メニューの多言語化",
+  "name": "メニュー5",
+  "name_checked": "商標の検索（J-PlatPat）で、同じ名前の登録は、2026年12月13日の時点で見つからない",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "text": "観光地の小さな飲食店の店主は、月980円の説明を見て、公開のお知らせに登録する",
+      "if_wrong": "買う人がいない",
+      "method": "紹介ページ",
+      "event": "signup",
+      "stop_rate": 0.02,
+      "go_rate": 0.05,
+      "need": 226,
+      "pass_count": 9,
+      "zero_stop": 59,
+      "days": 29
+    }
+  ],
+  "price": "月980円（税込み）",
+  "money": {
+    "profit": 30000,
+    "price": 980,
+    "fee": 0.036,
+    "cost": 30,
+    "keep": 6,
+    "reach": 1100,
+    "buy": 0.1
+  },
+  "money_basis": {
+    "cost": "翻訳のAIの料金とサーバーの費用から計算した",
+    "keep": "仮に置いた。続いた月数を示す資料が見つからなかった",
+    "reach": "Xの投稿の表示回数から仮に置いた",
+    "buy": "仮に置いた。登録した人のうち買う割合を示す資料が見つからなかった"
+  },
+  "places": [
+    "X",
+    "note"
+  ],
+  "second_try": "検索向けの記事",
+  "other_events": [],
+  "rivals": [
+    {
+      "name": "EAT東京",
+      "price": "無料",
+      "source": "https://www.menu-tokyo.jp/menu/",
+      "checked": "2026-12-13",
+      "why_pay": "都の外の店は使えず、2027年3月31日に終わる"
+    }
+  ],
+  "first_sale": {
+    "how": "登録した店に、手作業で5か国語にしたメニューを渡す",
+    "price": "月980円（税込み）",
+    "invite": 29,
+    "collect_days": 60,
+    "within_days": 14
+  },
+  "advice": "始める",
+  "advice_reason": "都の外の店には、無料で更新できる方法が見つからない",
+  "owner_record": "menu-plan",
+  "what": "小さな飲食店の、手書きのメニューの写真から、5か国語のメニューを作る",
+  "spend": "0円",
+  "public_info": "プライバシーポリシーのページに氏名を載せる"
+}

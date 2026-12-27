@@ -1,0 +1,421 @@
+{
+  "id": "shops",
+  "question": "席数30以下の飲食店の店主は、何にお金を払ってでも解決したいか",
+  "answer": "困りごとと支払いは見つかったが、割合は分からない。",
+  "scope": "個人経営で席数30以下の飲食店。チェーン店は除いた",
+  "date": "2026-12-20",
+  "searches": [
+    {
+      "query": "飲食店 シフト作成 面倒",
+      "place": "質問サイト",
+      "purpose": "困りごと",
+      "result": "多数"
+    },
+    {
+      "query": "飲食店 メニュー 翻訳 料金",
+      "place": "検索",
+      "purpose": "支払い",
+      "result": "代行の料金表が見つかる"
+    },
+    {
+      "query": "飲食店 確定申告 丸投げ",
+      "place": "X",
+      "purpose": "困りごと",
+      "result": "あり"
+    },
+    {
+      "query": "シフト アプリ 使わなくなった",
+      "place": "レビュー",
+      "purpose": "反対の情報",
+      "result": "人数が少ない店では紙に戻したという声が2件"
+    },
+    {
+      "query": "メニュー 翻訳 無料 十分",
+      "place": "X",
+      "purpose": "反対の情報",
+      "result": "無料の翻訳で間違いがあり、作り直したという声が1件"
+    },
+    {
+      "query": "食材ロス アプリ 必要ない",
+      "place": "掲示板",
+      "purpose": "反対の情報",
+      "result": "見つからない"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "外国のお客さんにメニューを説明できない",
+      "url": "https://qa.example.jp/1",
+      "publisher": "qa.example.jp",
+      "kind": "困っている人の声",
+      "published": "2026-10",
+      "checked": "2026-12-20",
+      "opened": true,
+      "says": "英語のメニューがなく、毎回スマホで翻訳して見せている"
+    },
+    {
+      "id": "S2",
+      "title": "無料翻訳で作ったら笑われた",
+      "url": "https://x.example.com/2",
+      "publisher": "x.example.com",
+      "kind": "困っている人の声",
+      "published": "2026-10",
+      "checked": "2026-12-20",
+      "opened": true,
+      "says": "無料の翻訳で作ったメニューが間違っていて、印刷をやり直した"
+    },
+    {
+      "id": "S3",
+      "title": "季節ごとの更新",
+      "url": "https://qa.example.jp/3",
+      "publisher": "qa.example.jp",
+      "kind": "困っている人の声",
+      "published": "2026-10",
+      "checked": "2026-12-20",
+      "opened": true,
+      "says": "季節でメニューが変わるたびに、翻訳を頼み直している"
+    },
+    {
+      "id": "S4",
+      "title": "翻訳代",
+      "url": "https://bbs.example.net/4",
+      "publisher": "bbs.example.net",
+      "kind": "困っている人の声",
+      "published": "2026-10",
+      "checked": "2026-12-20",
+      "opened": true,
+      "says": "代行に3万円払ったが、更新のたびに追加料金がかかる"
+    },
+    {
+      "id": "S5",
+      "title": "アレルギー",
+      "url": "https://x.example.com/5",
+      "publisher": "x.example.com",
+      "kind": "困っている人の声",
+      "published": "2026-10",
+      "checked": "2026-12-20",
+      "opened": true,
+      "says": "アレルギーの説明が英語でできず、注文を断ったことがある"
+    },
+    {
+      "id": "S6",
+      "title": "メニュー翻訳の料金表",
+      "url": "https://menu.example.co.jp/6",
+      "publisher": "menu.example.co.jp",
+      "kind": "公式ページ",
+      "published": "2026-10",
+      "checked": "2026-12-20",
+      "opened": true,
+      "says": "30品まで28,000円。変更は1品800円"
+    },
+    {
+      "id": "S7",
+      "title": "シフト",
+      "url": "https://qa.example.jp/7",
+      "publisher": "qa.example.jp",
+      "kind": "困っている人の声",
+      "published": "2026-10",
+      "checked": "2026-12-20",
+      "opened": true,
+      "says": "毎月、LINEで希望を集めて2時間かけて表を作っている"
+    },
+    {
+      "id": "S8",
+      "title": "シフトアプリのレビュー",
+      "url": "https://review.example.com/8",
+      "publisher": "review.example.com",
+      "kind": "困っている人の声",
+      "published": "2026-10",
+      "checked": "2026-12-20",
+      "opened": true,
+      "says": "4人の店には機能が多すぎて解約した"
+    },
+    {
+      "id": "S9",
+      "title": "シフトアプリの料金",
+      "url": "https://shift.example.co.jp/9",
+      "publisher": "shift.example.co.jp",
+      "kind": "公式ページ",
+      "published": "2026-10",
+      "checked": "2026-12-20",
+      "opened": true,
+      "says": "月1,980円から。10人まで"
+    },
+    {
+      "id": "S10",
+      "title": "確定申告",
+      "url": "https://x.example.com/10",
+      "publisher": "x.example.com",
+      "kind": "困っている人の声",
+      "published": "2026-10",
+      "checked": "2026-12-20",
+      "opened": true,
+      "says": "確定申告を全部だれかにやってほしい"
+    },
+    {
+      "id": "S11",
+      "title": "税理士の料金",
+      "url": "https://tax.example.jp/11",
+      "publisher": "tax.example.jp",
+      "kind": "公式ページ",
+      "published": "2026-10",
+      "checked": "2026-12-20",
+      "opened": true,
+      "says": "個人の飲食店の確定申告は80,000円から"
+    },
+    {
+      "id": "S12",
+      "title": "食材ロス",
+      "url": "https://bbs.example.net/12",
+      "publisher": "bbs.example.net",
+      "kind": "困っている人の声",
+      "published": "2026-10",
+      "checked": "2026-12-20",
+      "opened": true,
+      "says": "食材を捨てるのがもったいないと感じる"
+    },
+    {
+      "id": "S13",
+      "title": "口コミの返信",
+      "url": "https://qa.example.jp/13",
+      "publisher": "qa.example.jp",
+      "kind": "困っている人の声",
+      "published": "2026-10",
+      "checked": "2026-12-20",
+      "opened": true,
+      "says": "口コミの返信に困り、週に1時間かかる"
+    },
+    {
+      "id": "S14",
+      "title": "口コミ返信の代行",
+      "url": "https://x.example.com/14",
+      "publisher": "x.example.com",
+      "kind": "困っている人の声",
+      "published": "2026-10",
+      "checked": "2026-12-20",
+      "opened": true,
+      "says": "月2万円で返信を代行してもらっている"
+    },
+    {
+      "id": "S15",
+      "title": "口コミの英語",
+      "url": "https://qa.example.jp/15",
+      "publisher": "qa.example.jp",
+      "kind": "困っている人の声",
+      "published": "2026-10",
+      "checked": "2026-12-20",
+      "opened": true,
+      "says": "外国語の口コミに返信できない"
+    },
+    {
+      "id": "S16",
+      "title": "シフト希望",
+      "url": "https://qa.example.jp/16",
+      "publisher": "qa.example.jp",
+      "kind": "困っている人の声",
+      "published": "2026-10",
+      "checked": "2026-12-20",
+      "opened": true,
+      "says": "シフトの希望の締切を守ってもらえない"
+    },
+    {
+      "id": "S17",
+      "title": "翻訳更新",
+      "url": "https://x.example.com/17",
+      "publisher": "x.example.com",
+      "kind": "困っている人の声",
+      "published": "2026-10",
+      "checked": "2026-12-20",
+      "opened": true,
+      "says": "値上げのたびに英語メニューも直すのが面倒"
+    }
+  ],
+  "problems": [
+    {
+      "name": "外国語のメニューを作り、変わるたびに直す",
+      "who": "観光客が来る店の店主",
+      "scene": "季節や値段でメニューが変わるとき",
+      "now": "無料の翻訳か、翻訳の代行",
+      "pays": "代行に30品28,000円、変更1品800円",
+      "pay_kind": "お金",
+      "pay_sources": [
+        "S4",
+        "S6"
+      ],
+      "sources": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S17"
+      ],
+      "reason": "費用が合わない",
+      "reason_detail": "代行は変更のたびに費用がかかり、無料の翻訳は料理の名前を間違える",
+      "rank_reason": "払っている金額の根拠と、声の数で並べた"
+    },
+    {
+      "name": "シフトを作るのに時間がかかる",
+      "who": "アルバイトが3〜10人の店の店主",
+      "scene": "毎月の締切の後",
+      "now": "LINEと紙",
+      "pays": "アプリに月1,980円",
+      "pay_kind": "お金",
+      "pay_sources": [
+        "S9"
+      ],
+      "sources": [
+        "S7",
+        "S8",
+        "S16"
+      ],
+      "reason": "困っている人が少ない",
+      "reason_detail": "既存のアプリは大きな店向けで、小さな店には機能が多い",
+      "rank_reason": "払っている金額の根拠と、声の数で並べた"
+    },
+    {
+      "name": "確定申告を代わりにやってほしい",
+      "who": "経理の担当がいない店主",
+      "scene": "2月から3月",
+      "now": "税理士か自分で",
+      "pays": "税理士に80,000円から",
+      "pay_kind": "お金",
+      "pay_sources": [
+        "S11"
+      ],
+      "sources": [
+        "S10"
+      ],
+      "reason": "費用が合わない",
+      "reason_detail": "小さな店には税理士の費用が重い",
+      "rank_reason": "払っている金額の根拠と、声の数で並べた"
+    },
+    {
+      "name": "口コミの返信に時間がかかる",
+      "who": "地図のサービスから客が来る店の店主",
+      "scene": "毎週",
+      "now": "自分で書くか代行",
+      "pays": "代行に月2万円",
+      "pay_kind": "お金",
+      "pay_sources": [
+        "S14"
+      ],
+      "sources": [
+        "S13",
+        "S14",
+        "S15"
+      ],
+      "reason": "費用が合わない",
+      "reason_detail": "代行は高く、自分では文が思いつかない",
+      "rank_reason": "払っている金額の根拠と、声の数で並べた"
+    },
+    {
+      "name": "食材を捨ててしまう",
+      "who": "店主",
+      "scene": "閉店後",
+      "now": "何もしていない",
+      "pays": "なし",
+      "pay_kind": "なし",
+      "pay_sources": [],
+      "sources": [
+        "S12"
+      ],
+      "reason": "不明",
+      "reason_detail": "調べた範囲では分からない",
+      "rank_reason": "払っている金額の根拠と、声の数で並べた"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "メニュー翻訳の代行",
+      "type": "人への依頼",
+      "price": "30品28,000円",
+      "price_source": "S6",
+      "weak": "変更のたびに費用がかかる"
+    },
+    {
+      "name": "シフトアプリ",
+      "type": "製品",
+      "price": "月1,980円から",
+      "price_source": "S9",
+      "weak": "小さな店には機能が多い"
+    },
+    {
+      "name": "税理士",
+      "type": "人への依頼",
+      "price": "80,000円から",
+      "price_source": "S11",
+      "weak": "費用"
+    },
+    {
+      "name": "LINEと紙",
+      "type": "手作業",
+      "price": "なし",
+      "price_source": "なし",
+      "weak": "月2時間"
+    }
+  ],
+  "conclusions": [
+    {
+      "text": "外国語のメニューの更新には、今も代行への支払いがある",
+      "sources": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "counter_query": "メニュー 翻訳 無料 十分",
+      "counter_result": "無料で十分だという声は見つからず、無料の翻訳で間違いがあったという声が1件（S2）",
+      "type": "事実",
+      "fit": "対象と同じ"
+    },
+    {
+      "text": "小さな店は、今のシフトアプリの機能の多さに不満がある",
+      "sources": [
+        "S7",
+        "S8",
+        "S16"
+      ],
+      "counter_query": "シフト アプリ 使わなくなった",
+      "counter_result": "満足しているという声は見つからず、人数が少ない店では紙に戻したという声が2件",
+      "type": "事実",
+      "fit": "対象と同じ"
+    },
+    {
+      "text": "食材ロスにお金を払う店がある",
+      "sources": [
+        "S12"
+      ],
+      "counter_query": "食材ロス アプリ 必要ない",
+      "counter_result": "見つからない",
+      "type": "推測",
+      "fit": "対象と同じ"
+    }
+  ],
+  "unknown": [
+    {
+      "what": "観光客が来る小さな店の数",
+      "how": "観光客が多い地域の店の統計を開く",
+      "change": "少なければ、外国語のメニューの順位を下げる"
+    },
+    {
+      "what": "口コミ返信の代行を使う店の割合",
+      "how": "代行の会社の実績を開く",
+      "change": "少なければ、口コミの返信の順位を下げる"
+    }
+  ],
+  "budget": {
+    "text": "調べられなかった",
+    "source": "なし"
+  },
+  "next": [
+    "足りない根拠を調べる"
+  ],
+  "stop": {
+    "why": "依頼文に量の上限がある",
+    "detail": "依頼文の上限の17件を開いた。続けるなら、観光客が多い地域の店の数を調べる"
+  }
+}
