@@ -23,6 +23,8 @@ jobs:
         with:
           node-version: "22"
       - run: python3 -m pip install pytest
+      - name: テストが作るcommitの名義（テストの中だけで使う、実在しないアドレス）
+        run: git config --global user.name ci && git config --global user.email ci@example.invalid
       - name: 鍵、本人の値、commitの名義
         if: github.event_name == 'pull_request'
         run: python3 .claude/skills/inspection/scripts/inspection.py keys --base "origin/${{ github.base_ref }}" --head "${{ github.event.pull_request.head.sha }}"
