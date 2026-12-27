@@ -88,7 +88,7 @@
         "findings": [],
         "blocked": [],
         "commits": {
-          "example/ai-operation": "0000000000000000000000000000000000000000"
+          "example/records": "0000000000000000000000000000000000000000"
         }
       },
       {
@@ -97,7 +97,7 @@
         "t": "この計画で始めてください",
         "about": "需要を確かめる計画",
         "target": "business/menu/validation.json",
-        "print": "14385f3cb62c739b",
+        "print": "3c4a4142a91ddc4e",
         "choice": "始める",
         "go": true,
         "asked": "79876d6f0a2d2238"

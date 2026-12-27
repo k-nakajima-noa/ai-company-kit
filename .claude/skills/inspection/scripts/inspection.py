@@ -149,18 +149,34 @@ def authors(repo: Path, base: str, head: str) -> list[str]:
 
 
 def identity(repo: Path) -> int:
-    """このリポジトリで作るcommitの名義を、GitHubの隠す用のアドレス（番号+名前@users.noreply.github.com）にする。番号と名前は、リポジトリの持ち主のものをGitHubから読む。"""
+    """このリポジトリで作るcommitの名義を、GitHubの隠す用のアドレス（番号+名前@users.noreply.github.com）にする。
+
+    番号と名前は、GitHubにつないでいる本人のものを読む。読めないときだけ、リポジトリの持ち主が個人なら、持ち主のものを使う。
+    書き込む権限のないリポジトリでは止まる。ほかの人のリポジトリをそのまま加えていると、pushもPRの作成も、その人のリポジトリに向かうため。
+    """
+    def ask(path: str):
+        r = subprocess.run(["gh", "api", path], capture_output=True, text=True)
+        try:
+            return json.loads(r.stdout)
+        except ValueError:
+            return None
+    m = re.search(r"[/:]([^/:]+/[^/]+?)(?:\.git)?/?$", git(repo, "remote", "get-url", "origin")[0])
+    info = ask(f"repos/{m.group(1)}") if m else None
+    if not isinstance(info, dict) or not isinstance(info.get("owner"), dict):
+        raise ops.OpsError("GitHubから、リポジトリの持ち主の番号と名前を読めませんでした。通信と、origin のアドレスを確かめてください")
+    if (info.get("permissions") or {}).get("push") is not True:
+        raise ops.OpsError(f"リポジトリ {m.group(1)} に、書き込む権限がありません。ブランチのpushも、PRの作成もできません。ほかの人のリポジトリを、そのままProjectに加えていないかを確かめてください。"
+                           "指示書のリポジトリは、自分のアカウントにフォークしたものを加えます（README.md の「最初の設定」）")
     now = subprocess.run(["git", "-C", str(repo), "config", "--get", "user.email"], capture_output=True, text=True).stdout.strip()
     if now.endswith(ops.NOREPLY[0]):
         print("名義は、すでに隠す用のアドレスです")
         return 0
-    m = re.search(r"[/:]([^/:]+/[^/]+?)(?:\.git)?/?$", git(repo, "remote", "get-url", "origin")[0])
-    r = subprocess.run(["gh", "api", f"repos/{m.group(1)}"], capture_output=True, text=True) if m else None
+    me = ask("user")
+    who = me if isinstance(me, dict) and me.get("id") and me.get("login") else info["owner"] if info["owner"].get("type") == "User" else None
     try:
-        owner = json.loads(r.stdout)["owner"]
-        mail = f"{int(owner['id'])}+{owner['login']}{ops.NOREPLY[0]}"
-    except (AttributeError, KeyError, TypeError, ValueError):
-        raise ops.OpsError("GitHubから、リポジトリの持ち主の番号と名前を読めませんでした。通信と、origin のアドレスを確かめてください") from None
+        mail = f"{int(who['id'])}+{who['login']}{ops.NOREPLY[0]}"
+    except (KeyError, TypeError, ValueError):
+        raise ops.OpsError("GitHubから、本人の番号と名前を読めませんでした。通信を確かめてください") from None
     git(repo, "config", "user.email", mail)
     print("このリポジトリの名義を、隠す用のアドレスにしました。前に作ったcommitは変わりません")
     return 0

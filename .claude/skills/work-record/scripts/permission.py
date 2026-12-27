@@ -22,7 +22,7 @@ HOW = {
     "検索と公開ページを読むこと": [],
     "リポジトリ": [],  # 許可の後に、CEOが会話の中でProjectに加える
     "新しいリポジトリ": ["https://github.com/new を開き、Repository name に下の名前を入れ、「Private」を選び、「Add a README file」をオンにして「Create repository」を押す",
-                 "https://github.com/settings/installations を開き、Claude の「Configure」を押し、Repository access の一覧に今作ったリポジトリを加えて「Save」を押す（「All repositories」は選ばない）"],
+                 "https://github.com/settings/installations を開き、Claude の「Configure」を押す。Repository access が「All repositories」なら、何も変えずに閉じる。「Only select repositories」なら、一覧に今作ったリポジトリを加えて「Save」を押す"],
     "サイト": ["スレッド「{thread}」を開く。AIが出した設定の変更案のカードに、下の文だけが加わっていることを見て、許可する。これで終わり。カードが出ていないときだけ、代わりに次を行う："
             + OPEN + "。「Network access」を開いて「Limited」を選び、「Allowed domains」に下の文を1行ずつ加え、「Save changes」を押す"],
     "鍵": [OPEN, "「Network secrets」を開いて「Add secret」を押す。Secret type は Bearer のまま、Allowed websites と Custom headers に下のとおりに入れ、Value に鍵を貼り、「Add」を押す（鍵はチャットに書かない）。鍵が2つ以上あるときは、鍵ごとに「Add secret」から繰り返す"],

@@ -137,7 +137,7 @@
 終わったと返事を受けたら、担当に、入った中身の確かめと、説明資料のページの更新を頼む。
 
 `project/instructions.md` が変わったときは、本人がマージした後の全文を、CEOがこの会話の中で Project instructions に入れる。入れたら、新しいスレッドを1つ立て、受け取った指示の全文をファイルに書き出させ、リポジトリの文と `diff` で比べさせる。違えば入れ直す。CEOの側で入れられないときだけ、全文を枠に入れて本人に送り、Project settings の Project instructions に貼り替えてもらう。入れ替わるまで、CEOも担当も古い文で動く。
-`project/setup.sh` が変わったときは、マージの後の全文を枠に入れて本人に送り、次の操作を頼む：ブラウザで https://claude.ai/code を開き、スレッドを1つ開いて、題名の横の「⋯」から「Edit environment」を押す。「Setup script」の行を押し、中身を貼り替えて、「Save changes」を押す。貼り替えたら、新しいスレッドを1つ立て、`/usr/local/share/githooks/pre-push` の中身を、リポジトリの `project/setup.sh` の中のものと `diff` で比べさせる。違えば貼り直す。貼り替えるまで、pushの前の検査は古いまま動く。
+`project/setup.sh` が変わったときは、本人がマージした後に、スレッドを1つ立て、クラウド環境の Setup script を、リポジトリの `project/setup.sh` の全文に入れ替える変更案を、担当に出させる。本人には、そのスレッドに出たカードの中身が、マージしたPRの `project/setup.sh` と同じことを見て、許可してもらう。カードが出ないときだけ、全文を枠に入れて本人に送り、次の操作を頼む：ブラウザで https://claude.ai/code を開き、スレッドを1つ開いて、題名の横の「⋯」から「Edit environment」を押す。「Setup script」の行を押し、中身を貼り替えて、「Save changes」を押す。入れ替えたら、新しいスレッドを1つ立て、`/usr/local/share/githooks/pre-push` の中身を、リポジトリの `project/setup.sh` の中のものと `diff` で比べさせる。違えば入れ直す。入れ替えるまで、pushの前の検査は古いまま動く。
 
 ## 報告
 段階が終わったとき、本人の答えが必要なとき、作業が止まったときに報告する。結論、変わったこと、答えてほしいこと、説明資料のリンクを書く。途中経過は送らない。

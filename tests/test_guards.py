@@ -276,8 +276,8 @@ def test_restart_leaves_commits_with_keys_behind(gitbox, monkeypatch):
     b, m, key = gitbox, load("work-record/scripts/pr.py"), "sk_live_" + "a" * 24
     for x in (m.ops, m.record.ops, ops):
         monkeypatch.setattr(x, "ROOT", b.root)
-    monkeypatch.setenv("AI_OPERATION_ROOT", str(b.root))
-    monkeypatch.setenv("AI_OPERATION_TODAY", "2026-12-25")
+    monkeypatch.setenv("AI_COMPANY_KIT_ROOT", str(b.root))
+    monkeypatch.setenv("AI_COMPANY_KIT_TODAY", "2026-12-25")
     monkeypatch.setattr(sys, "argv", ["pr.py", "restart", "--id", "a-b", "--title", "docs: 記録を作り直す"])
     start(b)
     b.put("business/x/memo.txt", f"鍵 {key}"), commit(b)
@@ -620,7 +620,7 @@ def test_restart_works_while_record_is_half_written(gitbox, monkeypatch):
     b, m = gitbox, load("work-record/scripts/pr.py")
     for x in (m.ops, m.record.ops, ops):
         monkeypatch.setattr(x, "ROOT", b.root)
-    monkeypatch.setenv("AI_OPERATION_ROOT", str(b.root)), monkeypatch.setenv("AI_OPERATION_TODAY", "2026-12-25")
+    monkeypatch.setenv("AI_COMPANY_KIT_ROOT", str(b.root)), monkeypatch.setenv("AI_COMPANY_KIT_TODAY", "2026-12-25")
     b.run(W, "order", "--in", b.put("../o.txt", "調べてください。\n\n完了の条件\n1. c1\n"), "--out", b.root.parent / "o.json")
     b.run(W, "new", "--id", "a-b", "--group", "g", "--title", "t", "--by", "調査", "--order", b.root.parent / "o.json")
     b.put("memo.txt", "sk_live_" + "a" * 24), commit(b), b.put("memo.txt", "消した"), commit(b)
@@ -1030,7 +1030,7 @@ def test_goals_decided_after_the_release_answer_win(box, monkeypatch):
 def test_profit_outlook_uses_what_selling_showed(box, monkeypatch):
     """公開の前の「決める日の利益の見込み」は、売ってみた結果の数字でも計算し、低いほうで調べる。"""
     m = load("release/scripts/release.py")
-    monkeypatch.setattr(m.ops, "ROOT", box.root), monkeypatch.setenv("AI_OPERATION_TODAY", "2026-12-25")
+    monkeypatch.setattr(m.ops, "ROOT", box.root), monkeypatch.setenv("AI_COMPANY_KIT_TODAY", "2026-12-25")
     money = {"profit": 30000, "price": 980, "fee": 0.036, "cost": 30, "keep": 6, "reach": 1100, "buy": 0.1}
     d = {"business": "b", "decide_by": "2027-03-31", "goals": [{"name": "利益", "profit": True, "target": 30000, "stop_below": 8000}]}
     pb = ops.Problems()
@@ -1157,7 +1157,7 @@ def test_rollback_is_recorded_once_and_for_the_right_release(box, site, monkeypa
     """元に戻した記録の命令を2回動かしても、今も公開中の、1つ前の公開は戻らない。公開の後に書いた next は、全文を出してから、戻した公開の中身で置き換える。"""
     m = load(RE)
     monkeypatch.setattr(m.ops, "ROOT", box.root), monkeypatch.setattr(m, "SPEC", m.SPEC | {"env": {"試験用": "web", "本番": "web"}})
-    monkeypatch.setenv("AI_OPERATION_TODAY", "2026-12-25")
+    monkeypatch.setenv("AI_COMPANY_KIT_TODAY", "2026-12-25")
     box.product(stage="予定", next={"stage": "公開中", "can": ["家族と共有する"], "checked_how": "h"})
     first = box.get("business/b/product.json")
 
@@ -1181,7 +1181,7 @@ def test_rollback_is_recorded_once_and_for_the_right_release(box, site, monkeypa
 def test_same_day_goal_change_stops_the_release(box, monkeypatch):
     """公開の質問に答えたのと同じ日に、公開の計画と違う目標を決め直していたら、公開の前の検査が止まる。日付だけでは、どちらが後かが決まらないため。"""
     m = load(RE)
-    monkeypatch.setattr(m.ops, "ROOT", box.root), monkeypatch.setenv("AI_OPERATION_TODAY", "2026-12-25")
+    monkeypatch.setattr(m.ops, "ROOT", box.root), monkeypatch.setenv("AI_COMPANY_KIT_TODAY", "2026-12-25")
     old = [{"name": "登録", "profit": False, "target": 100, "stop_below": 60, "source": "s"}]
     g = "business/b/goals/2026-12-10.json"
     box.put(g, {"business": "b", "date": "2026-12-10", "owner_record": "again", "goals": old, "decide_by": "2027-03-31", "why": "w"})
@@ -1207,7 +1207,7 @@ def test_outlook_counts_the_month_of_a_first_day_release(box, monkeypatch):
     money = {"profit": 30000, "price": 980, "fee": 0.036, "cost": 30, "keep": 6, "reach": 1100, "buy": 0.1}
     d = {"business": "b", "decide_by": "2027-02-01", "goals": [{"name": "利益", "profit": True, "target": 30000, "stop_below": 1}]}
     for today, stops in (("2027-01-01", False), ("2027-01-02", True)):
-        monkeypatch.setenv("AI_OPERATION_TODAY", today)
+        monkeypatch.setenv("AI_COMPANY_KIT_TODAY", today)
         pb = ops.Problems()
         m.expect(d, money, pb)
         assert any("1か月分そろう月がありません" in e for e in pb.errors) == stops, today
@@ -1275,27 +1275,37 @@ def test_main_is_fetched_before_running(gitbox, box, monkeypatch):
 
 
 def test_data_root_is_found_by_the_mark(tmp_path):
-    """記録を書く場所は、指示書のリポジトリの隣に並ぶ、印のファイルのあるリポジトリ。2つあれば、取り違えないように止まる。"""
+    """記録を書く場所は、指示書のリポジトリの隣に並ぶ、印のファイルのあるリポジトリ。なければ止まり、指示書のリポジトリの中には書かない。2つあれば、取り違えないように止まる。"""
     code, lib = tmp_path / "code", Path(SKILLS).parent / "lib"
     code.mkdir()
-    env = {k: v for k, v in os.environ.items() if k != "AI_OPERATION_ROOT"} | {"AI_OPERATION_CODE": str(code)}
+    env = {k: v for k, v in os.environ.items() if k != "AI_COMPANY_KIT_ROOT"} | {"AI_COMPANY_KIT_CODE": str(code)}
     where = lambda: subprocess.run([sys.executable, "-c", f"import sys; sys.path.insert(0, {str(lib)!r}); import ops; print(ops.ROOT)"], capture_output=True, text=True, env=env)  # noqa: E731
-    assert where().stdout.strip() == str(code)  # 隣になければ、自分の場所
+    r = where()
+    assert r.returncode != 0 and "記録のリポジトリが見つかりません" in r.stderr and "README.md" in r.stderr  # 隣になければ、止まる
+    (code / "records").mkdir(), (code / ops.DATA_MARK).write_text("")
+    assert where().returncode != 0  # 指示書のリポジトリ自身に印と records/ があっても、そこには書かない
     (tmp_path / "other").mkdir(), (tmp_path / "data").mkdir(), (tmp_path / "data" / ops.DATA_MARK).write_text("")
     assert where().stdout.strip() == str(tmp_path / "data")
     (tmp_path / "data2").mkdir(), (tmp_path / "data2" / ops.DATA_MARK).write_text("")
     r = where()
-    assert r.returncode != 0 and "2つ以上" in r.stderr and "AI_OPERATION_ROOT" in r.stderr
-    (code / "records").mkdir()
-    assert where().stdout.strip() == str(code)  # 1つのリポジトリで使う形
-    env["AI_OPERATION_ROOT"] = str(tmp_path / "other")
+    assert r.returncode != 0 and "2つ以上" in r.stderr and "AI_COMPANY_KIT_ROOT" in r.stderr
+    env["AI_COMPANY_KIT_ROOT"] = str(tmp_path / "other")
     assert where().stdout.strip() == str(tmp_path / "other")
+
+
+def test_record_is_not_written_into_the_rule_repository(tmp_path):
+    """記録のリポジトリを加え忘れたまま、作業の記録を作る命令を動かしても、指示書のリポジトリの中にファイルができない。"""
+    code = tmp_path / "code"
+    code.mkdir()
+    env = {k: v for k, v in os.environ.items() if k != "AI_COMPANY_KIT_ROOT"} | {"AI_COMPANY_KIT_CODE": str(code)}
+    r = subprocess.run([sys.executable, str(SKILLS / W), "new", "--id", "x", "--group", "g", "--title", "t", "--by", "b", "--order", "o.json"], capture_output=True, text=True, env=env, cwd=code)
+    assert r.returncode != 0 and "記録は書いていません" in r.stderr and not list(code.iterdir())
 
 
 def test_prs_of_the_rule_repository_are_merged_by_the_owner(shop):
     """指示書のリポジトリのPRは、どのファイルでも、AIがマージしない。検査は、商品のコードの検査ではなく、指示書の検査を動かす。"""
     b, run, r = shop
-    b.env = {"AI_OPERATION_CODE": str(r)}  # 記録とは別のリポジトリを、指示書のリポジトリとして使う
+    b.env = {"AI_COMPANY_KIT_CODE": str(r)}  # 記録とは別のリポジトリを、指示書のリポジトリとして使う
     start(b), approve(b, r), to(b, "決定")
     git(b.root, "push", "-q", "-u", "origin", "HEAD")
     assert "本人がマージするファイルを含むため、マージしません：b.txt" in run("merge", "--number", "1", code=2, where=r)
@@ -1318,17 +1328,44 @@ def test_commits_to_a_public_repository_must_hide_the_address(gitbox):
     assert "見つかりません" in b.run(IN, "keys") and "見つかりません" in b.run(IN, "keys", "--head", "HEAD")
 
 
+GH = """#!/bin/sh
+if [ "$2" = "user" ]; then echo '%s'; else echo '%s'; fi
+"""
+
+
 def test_identity_is_switched_to_the_hidden_address(gitbox, tmp_path):
+    """名義は、GitHubにつないでいる本人の番号と名前で作る。リポジトリの持ち主が組織でも、組織のアドレスにしない。"""
     b, gh = gitbox, tmp_path / "bin" / "gh"
     gh.parent.mkdir()
-    gh.write_text('#!/bin/sh\necho \'{"owner": {"id": 123, "login": "me"}}\'\n'), gh.chmod(0o755)
+    org = '{"owner": {"id": 9, "login": "team", "type": "Organization"}, "permissions": {"push": true}}'
+    gh.write_text(GH % ('{"id": 123, "login": "me"}', org)), gh.chmod(0o755)
     b.env = {"PATH": f"{gh.parent}:{os.environ['PATH']}"}
     assert "隠す用のアドレスにしました" in b.run(IN, "identity", "--repo", b.root)
     assert git(b.root, "config", "--local", "user.email") == "123+me@users.noreply.github.com"
     assert "すでに" in b.run(IN, "identity", "--repo", b.root)
     git(b.root, "config", "--local", "--unset", "user.email")
+    gh.write_text(GH % ("{}", org))
+    assert "本人の番号と名前を読めませんでした" in b.run(IN, "identity", "--repo", b.root, code=2)  # 本人を読めず、持ち主が組織なら、組織のアドレスにせずに止まる
+    gh.write_text(GH % ("{}", '{"owner": {"id": 5, "login": "solo", "type": "User"}, "permissions": {"push": true}}'))
+    assert "隠す用のアドレスにしました" in b.run(IN, "identity", "--repo", b.root) and git(b.root, "config", "--local", "user.email") == "5+solo@users.noreply.github.com"
+    git(b.root, "config", "--local", "--unset", "user.email")
     gh.write_text("#!/bin/sh\nexit 1\n")
     assert "読めませんでした" in b.run(IN, "identity", "--repo", b.root, code=2) and "--repo に" in b.run(IN, "identity", code=2)
+
+
+def test_identity_stops_at_a_repository_of_someone_else(gitbox, tmp_path):
+    """書き込む権限のないリポジトリ（ほかの人のリポジトリを、そのまま加えたとき）では、作業の最初に止まる。名義がすでに隠す用でも止まる。"""
+    b, gh = gitbox, tmp_path / "bin" / "gh"
+    gh.parent.mkdir()
+    gh.write_text(GH % ('{"id": 123, "login": "me"}', '{"owner": {"id": 1, "login": "author", "type": "User"}, "permissions": {"push": false, "pull": true}}')), gh.chmod(0o755)
+    b.env = {"PATH": f"{gh.parent}:{os.environ['PATH']}"}
+    for mail in ("", "123+me@users.noreply.github.com"):
+        if mail:
+            git(b.root, "config", "user.email", mail)
+        out = b.run(IN, "identity", "--repo", b.root, code=2)
+        assert "書き込む権限がありません" in out and "フォーク" in out
+    gh.write_text(GH % ('{"id": 123, "login": "me"}', '{"owner": {"id": 1, "login": "author", "type": "User"}}'))
+    assert "書き込む権限がありません" in b.run(IN, "identity", "--repo", b.root, code=2)  # 権限が読めないときも、進めない
 
 
 def test_page_link_is_empty_until_the_page_exists(box, monkeypatch):

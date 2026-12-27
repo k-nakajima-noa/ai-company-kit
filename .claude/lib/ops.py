@@ -24,29 +24,34 @@ from decimal import Decimal
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlparse
 
-CODE = Path(os.environ.get("AI_OPERATION_CODE") or Path(__file__).resolve().parents[2])  # 指示書、手順書、プログラム、テストのある場所
+CODE = Path(os.environ.get("AI_COMPANY_KIT_CODE") or Path(__file__).resolve().parents[2])  # 指示書、手順書、プログラム、テストのある場所
 DATA_MARK = ".operation-data"   # 記録のリポジトリの一番上に置く印のファイル
 NOREPLY_MARK = ".noreply-only"  # 公開するリポジトリの一番上に置く印のファイル。あると、pushの前の検査が、commitの名義を調べる
 NOREPLY = ("@users.noreply.github.com", "noreply@github.com")
 
 
 def _data_root() -> Path:
-    """記録と事業の中身を置く場所。指示書と同じリポジトリのことも、隣の別のリポジトリのこともある。
+    """記録と事業の中身を置く場所。指示書のリポジトリの隣に並ぶ、印のファイルのあるリポジトリ。
 
-    環境変数があれば、その場所。指示書のリポジトリ自身に印か records/ があれば、そこ。なければ、隣に並ぶリポジトリのうち、印のあるもの。
-    印のあるものが2つ以上あれば止まる。別の事業の記録に、取り違えて書かないため。
+    環境変数があれば、その場所。なければ、隣に並ぶリポジトリのうち、印のあるもの。
+    見つからなければ止まる。公開する指示書のリポジトリの中に、記録を書かないため。
+    印のあるものが2つ以上あっても止まる。別の事業の記録に、取り違えて書かないため。
     """
-    if os.environ.get("AI_OPERATION_ROOT"):
-        return Path(os.environ["AI_OPERATION_ROOT"])
-    if (CODE / DATA_MARK).is_file() or (CODE / "records").is_dir():
-        return CODE
+    if os.environ.get("AI_COMPANY_KIT_ROOT"):
+        return Path(os.environ["AI_COMPANY_KIT_ROOT"])
     try:
-        found = sorted(d for d in CODE.parent.iterdir() if d.is_dir() and (d / DATA_MARK).is_file())
+        found = sorted(d for d in CODE.parent.iterdir() if d.is_dir() and d.resolve() != CODE.resolve() and (d / DATA_MARK).is_file())
     except OSError:
         found = []
     if len(found) > 1:
-        sys.exit(f"記録のリポジトリが2つ以上あります：{'、'.join(d.name for d in found)}。環境変数 AI_OPERATION_ROOT に、使うほうの場所を入れてください")
-    return found[0] if found else CODE
+        why = f"記録のリポジトリが2つ以上あります：{'、'.join(d.name for d in found)}。環境変数 AI_COMPANY_KIT_ROOT に、使うほうの場所を入れてください"
+    elif not found:
+        why = (f"記録のリポジトリが見つかりません。記録は書いていません。印のファイル（{DATA_MARK}）のある記録のリポジトリを、Projectに加えてください。作り方は README.md の「最初の設定」にあります。"
+               "指示書の検査だけを動かすときは、環境変数 AI_COMPANY_KIT_ROOT に、template の場所を入れてください")
+    else:
+        return found[0]
+    print(why, file=sys.stderr)
+    sys.exit(2)  # 検査の結果（0か1）と区別する。pushの前の検査が、「鍵が見つかった」と取り違えないため
 
 
 ROOT = _data_root()
@@ -126,8 +131,8 @@ def same_report(path: Path | str, text: str, pb: Problems) -> None:
 
 
 def today() -> dt.date:
-    """日本時間の今日。試験では AI_OPERATION_TODAY で固定する。"""
-    fixed = os.environ.get("AI_OPERATION_TODAY")
+    """日本時間の今日。試験では AI_COMPANY_KIT_TODAY で固定する。"""
+    fixed = os.environ.get("AI_COMPANY_KIT_TODAY")
     if fixed:
         return dt.date.fromisoformat(fixed)
     return dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()
@@ -837,7 +842,7 @@ def run(main, alone: bool = False) -> None:
     """alone は、記録を読んで、足して、書くスクリプトに付ける。並べて動かしても、片方の行が消えないよう、同じ置き場所では1つずつ動かす。"""
     try:
         if alone and "--help" not in sys.argv and "-h" not in sys.argv:
-            run.lock = open(Path(tempfile.gettempdir()) / f"ai-operation-{hashlib.sha256(str(ROOT).encode()).hexdigest()[:12]}.lock", "w")  # 閉じると外れるため、終わるまで持っておく
+            run.lock = open(Path(tempfile.gettempdir()) / f"ai-company-kit-{hashlib.sha256(str(ROOT).encode()).hexdigest()[:12]}.lock", "w")  # 閉じると外れるため、終わるまで持っておく
             fcntl.flock(run.lock, fcntl.LOCK_EX)
         sys.exit(main() or 0)
     except OpsError as e:

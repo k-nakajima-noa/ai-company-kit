@@ -59,7 +59,7 @@ def preflight(d: dict, pb: ops.Problems, waiting_ok: bool = False) -> None:
     ops.owner_decided(d["owner_record"], "公開", f"business/{b}/release.json", pb, "本人の公開の答え", waiting_ok=waiting_ok)
     if not waiting_ok and (ops.releases(b) or [{}])[-1].get("owner_record") == d["owner_record"]:
         pb.error("本人の公開の答え", f"記録「{d['owner_record']}」の答えでは、もう公開しています。1回の答えで公開できるのは、1回だけです。新しい記録で、今回変わることを本人に聞き、release.json の owner_record を、その記録のidにしてください")
-    r = subprocess.run([sys.executable, str(Path(__file__).resolve().parents[2] / "legal/scripts/legal.py"), "check", "--business", b], capture_output=True, text=True, env=os.environ | {"AI_OPERATION_ROOT": str(ops.ROOT)})
+    r = subprocess.run([sys.executable, str(Path(__file__).resolve().parents[2] / "legal/scripts/legal.py"), "check", "--business", b], capture_output=True, text=True, env=os.environ | {"AI_COMPANY_KIT_ROOT": str(ops.ROOT)})
     if r.returncode:
         pb.error("法律の確認", "終わっていない対応があります：" + ops.line(r.stdout + r.stderr)[-300:])
     laws = path(b, "legal.json")
@@ -269,7 +269,7 @@ def parts_of(url: str, body: str) -> list[str]:
         full = urllib.parse.urljoin(url, html.unescape(u))
         if ops.host(full) == here:
             try:
-                code, text = ask(full, head={"User-Agent": "ai-operation-monitor"})
+                code, text = ask(full, head={"User-Agent": "ai-company-kit-monitor"})
             except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError):
                 code, text = 0, ""
             if code != 200 or not text.strip() or text.lstrip().lower().startswith("<!doctype html"):
@@ -316,7 +316,7 @@ def fetch(c: dict, base: str, public: list[str], got: dict, env: str = "本番",
     try:
         c = c | {k: fill(c[k], got) for k in ("path", "body", "headers") if c.get(k) is not None}
         data = None if c.get("body") is None else json.dumps(c["body"], ensure_ascii=False).encode()
-        head = {"User-Agent": "ai-operation-monitor", **({"Content-Type": "application/json"} if data else {}), **(c.get("headers") or {})}
+        head = {"User-Agent": "ai-company-kit-monitor", **({"Content-Type": "application/json"} if data else {}), **(c.get("headers") or {})}
         url = base.rstrip("/") + c["path"]
         status, body = ask(url, c["method"], data, head, web)
     except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as e:

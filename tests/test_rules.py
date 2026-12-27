@@ -16,7 +16,7 @@ def run(script, *args, **env):
     return subprocess.run([sys.executable, str(SKILLS / script), *args], capture_output=True, text=True, env=os.environ | env)
 
 
-DATA = {"AI_OPERATION_ROOT": str(TEMPLATE)}  # 指示書のリポジトリには記録がないため、最初に置くファイルを記録の場所として使う
+DATA = {"AI_COMPANY_KIT_ROOT": str(TEMPLATE)}  # 指示書のリポジトリには記録がないため、最初に置くファイルを記録の場所として使う
 def test_lint():
     r = run("rule-fix/scripts/rules.py", "lint", **DATA)
     assert r.returncode == 0, r.stdout
@@ -53,12 +53,12 @@ def copy(tmp_path):
 def test_lint_finds_broken_rules(copy, line, message):
     f = copy / ".claude/skills/ideas/SKILL.md"
     f.write_text(f.read_text(encoding="utf-8") + f"\n{line}\n", encoding="utf-8")
-    r = run("rule-fix/scripts/rules.py", "lint", AI_OPERATION_CODE=str(copy), AI_OPERATION_ROOT=str(copy / "template"))
+    r = run("rule-fix/scripts/rules.py", "lint", AI_COMPANY_KIT_CODE=str(copy), AI_COMPANY_KIT_ROOT=str(copy / "template"))
     assert r.returncode == 1 and message in r.stdout, r.stdout
 
 
 def test_uses_and_rejections(copy):
-    env = {"AI_OPERATION_CODE": str(copy), "AI_OPERATION_ROOT": str(copy / "template")}
+    env = {"AI_COMPANY_KIT_CODE": str(copy), "AI_COMPANY_KIT_ROOT": str(copy / "template")}
     out = run("rule-fix/scripts/rules.py", "uses", "--word", "owner_record", **env).stdout
     assert all(k in out for k in ("指示書とスキル\t", "スクリプト\t", "テストと試験の題材\t"))
     out = run("rule-fix/scripts/rules.py", "uses", "--word", "予約サービス", **env).stdout
@@ -98,7 +98,7 @@ def test_setup_blocks_push_to_main(tmp_path):
     f = tmp_path / "pre-push"
     f.write_text(hook)
     biz = tmp_path / "biz"
-    biz.mkdir(), (tmp_path / "ai-operation").symlink_to(REPO)  # 事業のリポジトリの隣に、ai-operation がある形
+    biz.mkdir(), (tmp_path / "ai-company-kit").symlink_to(REPO)  # 事業のリポジトリの隣に、指示書のリポジトリがある形
     git = lambda *a: subprocess.run(["git", "-C", str(biz), "-c", "user.name=t", "-c", "user.email=t@t.invalid", *a], check=True, capture_output=True)  # noqa: E731
     git("init", "-q", "-b", "claude/a"), (biz / "a.txt").write_text("a\n"), git("add", "-A"), git("commit", "-qm", "a")
     sha = lambda: subprocess.run(["git", "-C", str(biz), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()  # noqa: E731

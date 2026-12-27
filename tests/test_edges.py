@@ -684,7 +684,7 @@ def test_rules_edges(tmp_path):
         p = root / f
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text)
-    go = lambda *a: subprocess.run([sys.executable, str(SKILLS / RU), *a], capture_output=True, text=True, env=os.environ | {"AI_OPERATION_ROOT": str(root), "AI_OPERATION_CODE": str(root)})  # noqa: E731
+    go = lambda *a: subprocess.run([sys.executable, str(SKILLS / RU), *a], capture_output=True, text=True, env=os.environ | {"AI_COMPANY_KIT_ROOT": str(root), "AI_COMPANY_KIT_CODE": str(root)})  # noqa: E731
     out = go("lint").stdout
     for m in ("name と description がありません", "name を「b-two」に", "40〜1,024字", "行を超えて", "上限の16,000字", "SKILL.md がありません", "使われていません", "どの指示書からも", "ファイルがありません：records/none.json"):
         assert m in out, m
@@ -700,7 +700,7 @@ def test_eval_materials_are_ready_to_use(skill, name, tmp_path):
     assert ready.exists() == (case / "files").exists()
     if not ready.exists():
         return
-    env = {**os.environ, "AI_OPERATION_ROOT": str(tmp_path), "AI_OPERATION_TODAY": "2026-12-25"}
+    env = {**os.environ, "AI_COMPANY_KIT_ROOT": str(tmp_path), "AI_COMPANY_KIT_TODAY": "2026-12-25"}
     done = subprocess.run(["bash", str(ready)], cwd=tmp_path, capture_output=True, text=True, env=env)
     assert done.returncode == 0, done.stderr
     for study in (tmp_path / "business/research").glob("*.json"):

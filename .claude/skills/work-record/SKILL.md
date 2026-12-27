@@ -20,12 +20,12 @@ description: 作業の記録、検品とCEOと本人の結果、権限の依頼�
 | 検品の結果を加える | `record.py review --id <id> --who 検品 --input <verdict.json>` |
 | 差し戻しの後に直したことを加える | `record.py review --id <id> --who 担当 --result 修正 --text "<何をどう直したか>"` |
 | CEOの結果を加える | `record.py review --id <id> --who CEO --result 承認 --text "<CEOの文>"` |
-| 本人の答えを加える | `record.py answer --id <id> --about <質問の about> --target <質問の target> --choice "<選んだ選択肢の名前>" --text "<原文>"`。条件が付いた答えは `--choice 条件付き`、どれも選ばなければ `--choice どれも選ばない`。権限のほかの答えは、先に `git fetch` を行う。mainの記録にある質問と同じ質問への答えだけを受ける |
+| 本人の答えを加える | `record.py answer --id <id> --about <質問の about> --target <質問の target> --choice "<選んだ選択肢の名前>" --text "<原文>"`。答えの種類ごとの進め方は `references/answers.md`。条件が付いた答えは `--choice 条件付き`、どれも選ばなければ `--choice どれも選ばない`。権限のほかの答えは、先に `git fetch` を行う。mainの記録にある質問と同じ質問への答えだけを受ける |
 | 本人の指摘を加える | `record.py feedback --id <id> --text "<原文>"` |
 | ステータスを変える | `record.py status --id <id> --to 決定` |
 | PRを作る | `pr.py create --id <id> --title "<題名>" --body <本文.md>` |
 | PRの本文を書き直す | `pr.py update --id <id> --number <番号> --body <本文.md>` |
-| 鍵をcommitしてしまったときに、ブランチを作り直す | `pr.py restart --id <id> --title "<commitの説明文>"`。順番は CLAUDE.md の「鍵をcommitしてしまったとき」 |
+| 鍵をcommitしてしまったときに、ブランチを作り直す | `pr.py restart --id <id> --title "<commitの説明文>"`。順番は `references/leaked-key.md` |
 | 完了報告を作る | `record.py report --id <id> --pr <アドレス>` |
 | マージせずに、マージの条件を全て調べる | `pr.py check --id <id> --number <番号>`。本人がマージするPRで使う。1回目は、CEOの承認を加え、ステータスを「決定」にしてpushした後。2回目は、本人がマージした後 |
 | マージする | `pr.py merge --id <id> --number <番号>` |
@@ -98,6 +98,7 @@ description: 作業の記録、検品とCEOと本人の結果、権限の依頼�
 PRをマージした後にだけ行う。
 1. `git switch main && git pull` で最新のmainにし、`page.py build` で `dist/index.html` を作る。記録に画像か動画があれば、`dist/images/` にも置かれる。
 2. `records/page.json` の `url` のページを、`dist/index.html` で更新する。`dist/images/` の中のファイルは、`images/<名前>` の場所で、同じページのファイルとして一緒に載せる。新しいページを作らない。公開の範囲を変えない。
+   `url` が空なら、ページがまだない。`dist/index.html` と `dist/images/` から、Claude の Artifact として、本人だけが見られるページを1つ作る。できたアドレスを `records/page.json` の `url` に書き、その変更だけのPRを作る。このファイルを変えるPRは、本人がマージする。
 3. ページを開き、自分の作業が一覧から開けて、画像と質問が出ることを確かめる。
 4. `<url>#<id>` のリンクを付けて、更新完了を報告する。
 

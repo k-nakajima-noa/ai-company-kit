@@ -6,6 +6,7 @@
 """
 
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -14,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "lib"))
 import ops  # noqa: E402
 
-# このリポジトリの外にある、本人のアカウントのスキル
+# 手順書が名前を挙げる、このリポジトリに入っていないスキル。環境に入っていれば使う（一覧と入れ方は README.md）
 OUTSIDE = {"aiseo-writing", "business-review", "llmo-audit", "logging-design", "lp-structure", "mobile-01-setup", "mobile-02-architecture", "mobile-03-implementation",
            "mobile-04-testing", "mobile-05-cicd", "mobile-06-release", "review-typescript", "review-python", "review-go", "review-security", "review-performance", "review-refactoring",
            "frontend-design",
@@ -25,14 +26,8 @@ INSTRUCTION_MAX = 16_000  # Projectsの「Project instructions」の上限
 BODY_MAX_LINES = 500      # 公式の指針が示すSKILL.mdの行数の上限
 CODE_PATH = re.compile(r"(?:python3|node|bash)\s+(\.claude/[^\s`]+|project/[^\s`]+)")
 COMMAND = re.compile(r"\b([a-z]+\.py)((?:\s+[^\s`、。|]+)*)")
-# 意味が2つに取れるか、何を指すか分からないと指摘を受けた言葉。言い換えを示す
-AVOID = {
-    "利用者": "お客さん、お金を払う人、使う人のどれかを、場面に合わせて書く",
-    "定額プラン": "持ち主が契約しているClaudeのプラン、商品の月額料金、のどちらかを書く",
-    "サブスク": "持ち主が契約しているClaudeのプラン、商品の月額料金、のどちらかを書く",
-    "正本": "「正しい内容を書いたファイル」のように書く",
-    "届け方": "知らせ方、集め方のどちらかを書く",
-}
+# 指示書に書かない言葉と、言い換え。意味が2つに取れるか、何を指すか分からないと指摘を受けた言葉を、設定のファイルに足していく
+AVOID = json.loads((Path(__file__).resolve().parents[1] / "references" / "avoid.json").read_text(encoding="utf-8"))
 
 
 def rule_files() -> list[Path]:

@@ -174,7 +174,7 @@ def examine(d: dict, pb: ops.Problems) -> None:
         if x["buy_rate"] > 0.1:
             pb.note(w, f"見た人の{ops.pct(x['buy_rate'])}が買う見込みです。高すぎないか、buy_rate_basis の根拠を確かめてください")
         if x["review"]["verdict"] == "やめる":
-            pb.error(w, "business-review の判定が「やめる」です。外すか、指摘を解消してからもう一度見てください")
+            pb.error(w, "見直し（review）の判定が「やめる」です。外すか、弱点を解消してからもう一度見直してください")
         unknown = [QUESTIONS[k][0] for k, v in ans.items() if v == "まだ分からない"]
         if len(x["to_check"]) < len(unknown):
             pb.error(w, f"「まだ分からない」の数だけ、確かめることを書いてください：{'、'.join(unknown)}")

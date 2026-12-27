@@ -7,7 +7,7 @@ save() {
   git -c user.name=test -c user.email=test@example.com -c commit.gpgsign=false -c core.hooksPath=/dev/null commit -q -m "$1"
 }
 git init -q -b main
-git remote add origin https://github.com/example/ai-operation.git
+git remote add origin https://github.com/example/records.git
 cp "$files/request.md" .
 cp -R "$files/pages" .
 save "chore: 依頼文と、保存したページを置く"

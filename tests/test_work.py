@@ -291,8 +291,8 @@ def merge(gitbox, monkeypatch):
     b, m = gitbox, load("work-record/scripts/pr.py")
     for x in (m.ops, m.record.ops, ops):
         monkeypatch.setattr(x, "ROOT", b.root)
-    monkeypatch.setenv("AI_OPERATION_ROOT", str(b.root))
-    monkeypatch.setenv("AI_OPERATION_TODAY", "2026-12-25")
+    monkeypatch.setenv("AI_COMPANY_KIT_ROOT", str(b.root))
+    monkeypatch.setenv("AI_COMPANY_KIT_TODAY", "2026-12-25")
     done = []
 
     def run(rid="a-b", action="merge"):
@@ -591,7 +591,7 @@ def test_every_inspection_command_exists(box):
     """検品が動かす命令が、本当にあるか。命令の名前を変えたときに、検品が必ず失敗するのを防ぐ。"""
     m = load("inspection/scripts/inspection.py")
     for _, label, cmd in m.RULES:
-        r = subprocess.run([sys.executable, str(m.S / cmd[0]), *(x.replace("{0}", "zz").replace("{1}", "privacy" if "ページ" in label else "2026-12-25" if "改善" in label else "x").replace("{path}", "/none") for x in cmd[1:])], capture_output=True, text=True, env=os.environ | {"AI_OPERATION_ROOT": str(box.root)})
+        r = subprocess.run([sys.executable, str(m.S / cmd[0]), *(x.replace("{0}", "zz").replace("{1}", "privacy" if "ページ" in label else "2026-12-25" if "改善" in label else "x").replace("{path}", "/none") for x in cmd[1:])], capture_output=True, text=True, env=os.environ | {"AI_COMPANY_KIT_ROOT": str(box.root)})
         assert "invalid choice" not in r.stderr and "unrecognized" not in r.stderr and "the following arguments" not in r.stderr, (label, r.stderr)
 
 
