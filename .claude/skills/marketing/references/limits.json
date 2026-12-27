@@ -1,0 +1,7 @@
+{
+  "X": {"text": 280, "count": "x", "checked": "2026-12-25", "source": "https://docs.x.com/fundamentals/counting-characters", "note": "日本語と絵文字は2、リンクは23と数えます。API投稿は有料です"},
+  "Threads": {"text": 500, "count": "threads", "checked": "2026-12-25", "source": "https://developers.facebook.com/documentation/threads/posts", "note": "絵文字はUTF-8のバイト数で数えます。リンクは1投稿に5個までです", "links": 5},
+  "Instagram": {"text": 2200, "tags": 5, "count": "plain", "checked": "2026-12-25", "source": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media", "note": "APIの資料はハッシュタグ30個までですが、アプリの上限は5個と報じられているため、少ない方に合わせています"},
+  "TikTok": {"text": 2200, "count": "utf16", "checked": "2026-12-25", "source": "https://developers.tiktok.com/docs/en/content-posting-api-reference-direct-post", "note": "動画の説明文の上限です"},
+  "YouTube": {"title": 100, "text": 5000, "count": "plain", "forbidden": "<>", "checked": "2026-12-25", "source": "https://developers.google.com/youtube/v3/docs/videos", "note": "題名と説明に < と > は使えません"}
+}

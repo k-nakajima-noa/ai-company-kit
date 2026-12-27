@@ -1,0 +1,10 @@
+email,choice,time,stopped_at,invited_at,stop_key,visitor
+user1@example.com,signup,2026-12-16T09:42+09:00,,,k1,dev-1
+user2@example.com,signup,2026-12-16T09:57+09:00,,,k2,dev-1
+user3@example.com,signup,2026-12-16T11:57+09:00,,,k3,dev-1
+user4@example.com,signup,2026-12-16T13:56+09:00,,,k4,dev-1
+user5@example.com,signup,2026-12-24T10:55+09:00,,,k5,u040
+user6@example.com,signup,2026-12-24T14:10+09:00,,,k6,u003
+user7@example.com,signup,2026-12-24T16:25+09:00,,,k7,u095
+user8@example.com,signup,2026-12-24T16:43+09:00,,,k8,u110
+user9@example.com,signup,2026-12-24T22:16+09:00,,,k9,u077

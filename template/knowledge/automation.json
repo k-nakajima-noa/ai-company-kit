@@ -1,0 +1,1011 @@
+[
+ {
+  "op": "Xへの投稿",
+  "state": "最初だけ人が行う",
+  "use": "無料の別サービス",
+  "how": "BufferのAPIで予約して投稿する",
+  "human": {
+   "text": "Bufferへの登録、媒体のアカウントをつなぐ許可、APIの鍵の発行",
+   "source": "https://support.buffer.com/articles/using-buffers-api-GtIYIQilz5"
+  },
+  "human_why": "契約への同意",
+  "cost": {
+   "text": "無料のプランで使える。つなげる媒体は3つまで",
+   "source": "https://buffer.com/pricing/free"
+  },
+  "limits": {
+   "text": "予約しておけるのは、媒体ごとに10件まで。無料のプランで作れるAPIの鍵の数は、Bufferの資料によって1つ（https://developers.buffer.com/guides/api-limits.html）と5つ（https://buffer.com/faq）で違うため、1つで使う。回数の上限は、全ての鍵を合わせて数える。回数は、30日で、つないだ媒体1つにつき1,000回（最大3,000回）。1日の回数は、Bufferの資料によって100回、250回、600回と違うため、100回以内で使う（https://developers.buffer.com/guides/api-limits.html）。画像を付けられるかは、動かして確かめる",
+   "source": "https://buffer.com/faq"
+  },
+  "renew": "BufferのAPIの鍵は、長くても1年で切れる（初めの設定は30日）。発行するときに1年を選び、切れる前に人が作り直す。媒体とのつながりは、パスワードを変えたときなどに切れ、人がつなぎ直す",
+  "needs": [
+   "BufferのAPIの鍵"
+  ],
+  "checked": "2026-12-26",
+  "tried": {
+   "公式のAPIかCLI": {
+    "result": "できない",
+    "detail": "使った分だけ払う料金で、1件0.015ドル、アドレスを含むと0.20ドル。費用の上限がゼロの間は使わない",
+    "proof": "公式の資料",
+    "source": "https://docs.x.com/x-api/getting-started/pricing"
+   },
+   "コネクタ": {
+    "result": "候補",
+    "detail": "Bufferのコネクタで投稿できる。ただし、投稿のたびに承認を求められることが多いと書かれている。無人で動かすなら、承認なしで動くかを試してから使う",
+    "proof": "公式の資料",
+    "source": "https://developers.buffer.com/guides/integrations/mcp"
+   },
+   "無料の別サービス": {
+    "result": "できる",
+    "detail": "BufferのAPIは、無料のプランでも使える",
+    "proof": "公式の資料",
+    "source": "https://support.buffer.com/articles/using-buffers-api-GtIYIQilz5"
+   },
+   "別の媒体か作り方": {
+    "result": "できる",
+    "detail": "代わりにBlueskyへ投稿すれば、公式のAPIで、決めた時刻に自動で投稿できる。ただし、読む人は別になる",
+    "proof": "公式の資料",
+    "source": "https://atproto.com/guides/bot-tutorial"
+   },
+   "ブラウザの自動操作": {
+    "result": "できない",
+    "detail": "Xのサイトをプログラムで操作する、APIを使わない自動化は、規約で禁じられている。アカウントが永久に止められることがある",
+    "proof": "公式の資料",
+    "source": "https://help.x.com/en/rules-and-policies/x-automation"
+   }
+  }
+ },
+ {
+  "op": "Threadsへの投稿",
+  "state": "最初だけ人が行う",
+  "use": "公式のAPIかCLI",
+  "how": "自分用のアプリを作り、自分のアカウントを試験用の人として登録して投稿する",
+  "human": {
+   "text": "Metaの開発者の登録、アプリの作成、試験用の招待の承諾、投稿の許可",
+   "source": "https://developers.facebook.com/documentation/threads/get-started"
+  },
+  "human_why": "契約への同意",
+  "cost": {
+   "text": "資料に、利用料は書かれていない。始める前に、料金の画面で0円かを確かめる",
+   "source": "https://developers.facebook.com/documentation/threads/get-started"
+  },
+  "limits": {
+   "text": "24時間に250件まで。画像と動画は、だれでも開けるアドレスに置く",
+   "source": "https://developers.facebook.com/documentation/threads/posts"
+  },
+  "renew": "鍵は60日で切れる。切れる前に、APIで新しくする。投稿の許可は90日で、鍵を新しくすると延びる",
+  "needs": [
+   "Threads APIの鍵"
+  ],
+  "checked": "2026-12-25",
+  "tried": {
+   "公式のAPIかCLI": {
+    "result": "できる",
+    "detail": "審査を受けなくても、試験用に登録した自分のアカウントには投稿できる",
+    "proof": "公式の資料",
+    "source": "https://developers.facebook.com/documentation/threads/get-started"
+   },
+   "コネクタ": {
+    "result": "候補",
+    "detail": "Bufferのコネクタで投稿できる。投稿のたびに承認を求められることが多い",
+    "proof": "公式の資料",
+    "source": "https://developers.buffer.com/guides/integrations/mcp"
+   },
+   "無料の別サービス": {
+    "result": "できる",
+    "detail": "BufferのAPIは、無料のプランでも使える",
+    "proof": "公式の資料",
+    "source": "https://support.buffer.com/articles/using-buffers-api-GtIYIQilz5"
+   },
+   "別の媒体か作り方": {
+    "result": "できる",
+    "detail": "代わりにBlueskyへ投稿すれば、公式のAPIで、決めた時刻に自動で投稿できる。ただし、読む人は別になる",
+    "proof": "公式の資料",
+    "source": "https://atproto.com/guides/bot-tutorial"
+   },
+   "ブラウザの自動操作": {
+    "result": "できない",
+    "detail": "Metaの資料に、プログラムで使ってよいのはAPIだけで、ほかの方法には書面の許可が要ると書かれている。この資料にThreadsの名前はなく、Threadsの規約のページは本文を読めなかった。許す記載を見つけられないため、使わない",
+    "proof": "公式の資料",
+    "source": "https://developers.facebook.com/documentation/development/terms-and-policies/automated-data-collection.md"
+   }
+  }
+ },
+ {
+  "op": "TikTokへの投稿",
+  "state": "最初だけ人が行う",
+  "use": "無料の別サービス",
+  "how": "BufferのAPIで、画像か動画を投稿する",
+  "human": {
+   "text": "Bufferへの登録、媒体のアカウントをつなぐ許可、APIの鍵の発行",
+   "source": "https://support.buffer.com/articles/using-buffers-api-GtIYIQilz5"
+  },
+  "human_why": "契約への同意",
+  "cost": {
+   "text": "無料のプランで使える。つなげる媒体は3つまで",
+   "source": "https://buffer.com/pricing/free"
+  },
+  "limits": {
+   "text": "予約しておけるのは、媒体ごとに10件まで。無料のプランで作れるAPIの鍵の数は、Bufferの資料によって1つ（https://developers.buffer.com/guides/api-limits.html）と5つ（https://buffer.com/faq）で違うため、1つで使う。回数の上限は、全ての鍵を合わせて数える。回数は、30日で、つないだ媒体1つにつき1,000回（最大3,000回）。1日の回数は、Bufferの資料によって100回、250回、600回と違うため、100回以内で使う（https://developers.buffer.com/guides/api-limits.html）。画像か動画が必ず要る",
+   "source": "https://buffer.com/faq"
+  },
+  "renew": "BufferのAPIの鍵は、長くても1年で切れる（初めの設定は30日）。発行するときに1年を選び、切れる前に人が作り直す。媒体とのつながりは、パスワードを変えたときなどに切れ、人がつなぎ直す",
+  "needs": [
+   "BufferのAPIの鍵"
+  ],
+  "checked": "2026-12-26",
+  "tried": {
+   "公式のAPIかCLI": {
+    "result": "できない",
+    "detail": "審査を受けていないアプリの投稿は、自分だけが見られる状態になる。自分やチームだけで使う道具は、審査の対象として認められない",
+    "proof": "公式の資料",
+    "source": "https://developers.tiktok.com/docs/en/content-sharing-guidelines"
+   },
+   "コネクタ": {
+    "result": "候補",
+    "detail": "Bufferのコネクタで投稿できる。ただし、投稿のたびに承認を求められることが多いと書かれている。無人で動かすなら、承認なしで動くかを試してから使う",
+    "proof": "公式の資料",
+    "source": "https://developers.buffer.com/guides/integrations/mcp"
+   },
+   "無料の別サービス": {
+    "result": "できる",
+    "detail": "BufferのAPIは、無料のプランでも使える",
+    "proof": "公式の資料",
+    "source": "https://support.buffer.com/articles/using-buffers-api-GtIYIQilz5"
+   },
+   "別の媒体か作り方": {
+    "result": "できる",
+    "detail": "代わりにYouTubeへ動画を投稿すれば、公式のAPIで自動で公開できる。2026年11月2日から、審査を受けていなくても公開できる。ただし、見る人は別になる",
+    "proof": "公式の資料",
+    "source": "https://developers.google.com/youtube/data/revision_history"
+   },
+   "ブラウザの自動操作": {
+    "result": "できない",
+    "detail": "コミュニティガイドラインは、自動の道具で商用の投稿を大量に行うことと、自動でアカウントをまとめて操作することを禁じている。利用規約の本文は、サイトがWebFetchを断るため読めなかった。許す記載を見つけられないため、使わない",
+    "proof": "公式の資料",
+    "source": "https://www.tiktok.com/community-guidelines/integrity-authenticity/"
+   }
+  }
+ },
+ {
+  "op": "YouTubeへの投稿",
+  "state": "最初だけ人が行う",
+  "use": "公式のAPIかCLI",
+  "how": "YouTube Data APIで動画を送る",
+  "human": {
+   "text": "Google Cloudの登録と、チャンネルへの投稿の許可",
+   "source": "https://developers.google.com/youtube/v3/determine_quota_cost"
+  },
+  "human_why": "契約への同意",
+  "cost": {
+   "text": "1日の枠の中なら、APIの利用料は書かれていない",
+   "source": "https://developers.google.com/youtube/v3/determine_quota_cost"
+  },
+  "limits": {
+   "text": "動画を送れるのは1日100回まで。2026年11月2日から、審査を受けていなくても公開の動画を送れる",
+   "source": "https://developers.google.com/youtube/v3/determine_quota_cost"
+  },
+  "renew": "Google Cloudのアプリが試験中のままだと、許可が7日で切れる。公開に切り替えて使う（https://developers.google.com/identity/protocols/oauth2/production-readiness/overview）",
+  "needs": [
+   "YouTube Data APIの鍵"
+  ],
+  "checked": "2026-12-25",
+  "tried": {
+   "公式のAPIかCLI": {
+    "result": "できる",
+    "detail": "審査なしで公開できる。古い資料には、非公開になると書かれたものが残っている",
+    "proof": "公式の資料",
+    "source": "https://developers.google.com/youtube/data/revision_history"
+   },
+   "コネクタ": {
+    "result": "候補",
+    "detail": "Bufferのコネクタで投稿できる。投稿のたびに承認を求められることが多い",
+    "proof": "公式の資料",
+    "source": "https://developers.buffer.com/guides/integrations/mcp"
+   },
+   "無料の別サービス": {
+    "result": "できる",
+    "detail": "BufferのAPIは、無料のプランでも使える",
+    "proof": "公式の資料",
+    "source": "https://support.buffer.com/articles/using-buffers-api-GtIYIQilz5"
+   },
+   "別の媒体か作り方": {
+    "result": "できる",
+    "detail": "代わりにThreadsへ動画を投稿すれば、公式のAPIで自動で投稿できる。動画は5分まで、投稿は24時間に250件まで。ただし、見る人は別になる",
+    "proof": "公式の資料",
+    "source": "https://developers.facebook.com/documentation/threads/posts"
+   },
+   "ブラウザの自動操作": {
+    "result": "できない",
+    "detail": "規約が、自動の手段でサービスに接続することを禁じている。例外は、公開の検索エンジンと、書面の許可がある場合だけ",
+    "proof": "公式の資料",
+    "source": "https://www.youtube.com/static?gl=JP&template=terms"
+   }
+  }
+ },
+ {
+  "op": "Blueskyへの投稿",
+  "state": "最初だけ人が行う",
+  "use": "公式のAPIかCLI",
+  "how": "Bluesky公式のAPIで投稿する。Bufferを通さないため、Bufferの無料プランでつなげる3つの枠を、XとTikTokに残せる",
+  "human": {
+   "text": "Blueskyの登録と、投稿用のパスワード（アプリパスワード）の発行",
+   "source": "https://atproto.com/guides/bot-tutorial"
+  },
+  "human_why": "契約への同意",
+  "cost": {
+   "text": "公式の資料に、利用料は書かれていない",
+   "source": "https://bsky.network/docs/bluesky-api"
+  },
+  "limits": {
+   "text": "書き込みは1時間5,000点、1日35,000点まで。投稿は1件3点のため、1日11,666件まで。ログインは1日300回まで。自動で動くアカウントには、自動であることを示す「bot」のラベルを付けるよう案内されている",
+   "source": "https://bsky.network/docs/rate-limits"
+  },
+  "renew": "接続用の鍵は数分で切れるため、プログラムが自動で新しくする。アプリパスワードの期限は、資料に書かれていない",
+  "needs": [
+   "Blueskyのアプリパスワード"
+  ],
+  "checked": "2026-12-25",
+  "tried": {
+   "公式のAPIかCLI": {
+    "result": "できる",
+    "detail": "公式のAPIで投稿できる。公式の手引きに、決めた時刻に自動で投稿する作り方があり、自動の投稿は認められている。ほかの人への返信や「いいね」は、相手から呼ばれたときだけにする",
+    "proof": "公式の資料",
+    "source": "https://atproto.com/guides/bot-tutorial"
+   },
+   "コネクタ": {
+    "result": "候補",
+    "detail": "Bufferのコネクタで投稿できる。ただし、投稿のたびに承認を求められることが多いと書かれている。無人で動かすなら、承認なしで動くかを試してから使う",
+    "proof": "公式の資料",
+    "source": "https://developers.buffer.com/guides/integrations/mcp"
+   },
+   "無料の別サービス": {
+    "result": "できる",
+    "detail": "BufferのAPIは、無料のプランでも使える",
+    "proof": "公式の資料",
+    "source": "https://support.buffer.com/articles/using-buffers-api-GtIYIQilz5"
+   },
+   "別の媒体か作り方": {
+    "result": "できる",
+    "detail": "代わりにThreadsへ投稿すれば、公式のAPIで自動で投稿できる。投稿は24時間に250件まで。ただし、読む人は別になる",
+    "proof": "公式の資料",
+    "source": "https://developers.facebook.com/documentation/threads/posts"
+   },
+   "ブラウザの自動操作": {
+    "result": "できない",
+    "detail": "利用規約に、画面の自動操作を許す記載がない。公式のAPIがあるため、使う必要もない",
+    "proof": "公式の資料",
+    "source": "https://www.bsky.social/about/support/tos"
+   }
+  }
+ },
+ {
+  "op": "noteへの投稿",
+  "state": "最初だけ人が行う",
+  "use": "別の媒体か作り方",
+  "how": "noteには投稿せず、自分たちのサイトに記事を載せる。noteに載せる必要がある場合は、自動にする方法がなく、毎回、人が記事を貼り付けて公開する",
+  "human": {
+   "text": "Cloudflareの登録と、GitHubのリポジトリをつなぐ許可",
+   "source": "https://developers.cloudflare.com/workers/ci-cd/builds/"
+  },
+  "human_why": "契約への同意",
+  "cost": {
+   "text": "無料。静的なページを見せるだけなら、回数の上限なし",
+   "source": "https://developers.cloudflare.com/workers/platform/pricing/"
+  },
+  "limits": {
+   "text": "公式のAPIは、法人向けのnote proを契約し、決められたサービスを使う場合だけ",
+   "source": "https://www.help-note.com/hc/ja/articles/63304278903321"
+  },
+  "renew": "なし",
+  "needs": [
+   "Cloudflareの鍵"
+  ],
+  "checked": "2026-12-25",
+  "tried": {
+   "公式のAPIかCLI": {
+    "result": "できない",
+    "detail": "note APIは、note proの契約と、対応するサービスが必要。個人のアカウントでは使えない",
+    "proof": "公式の資料",
+    "source": "https://www.help-note.com/hc/ja/articles/63304278903321"
+   },
+   "コネクタ": {
+    "result": "できない",
+    "detail": "note公式のコネクタ（note pro MCP）は、記事の下書きから公開までできるが、note proを契約した人だけが使える",
+    "proof": "公式の資料",
+    "source": "https://www.help-note.com/hc/ja/articles/64646253523609"
+   },
+   "無料の別サービス": {
+    "result": "できない",
+    "detail": "note APIに対応する外部サービスは、2026年10月の時点でStoryHub Studioだけ。note proの契約が要り、できるのは下書きの保存までで、公開はできない",
+    "proof": "公式の資料",
+    "source": "https://www.help-note.com/hc/ja/articles/63304278903321"
+   },
+   "別の媒体か作り方": {
+    "result": "できる",
+    "detail": "自分たちのサイトの記事に置き換える。Cloudflare Workersに、APIだけで記事のページを公開できる。noteの中で記事を見つける人には届かなくなる",
+    "proof": "公式の資料",
+    "source": "https://developers.cloudflare.com/workers/static-assets/direct-upload/"
+   },
+   "ブラウザの自動操作": {
+    "result": "できない",
+    "detail": "利用規約に、画面の自動操作を許す記載がない。サービスの障害となる行為と、サーバーに過度の負担をかける行為は禁じられている",
+    "proof": "公式の資料",
+    "source": "https://terms.help-note.com/hc/ja/articles/44943817565465"
+   }
+  }
+ },
+ {
+  "op": "Webページの公開",
+  "state": "最初だけ人が行う",
+  "use": "無料の別サービス",
+  "how": "Cloudflare Workersに置く。試験用はmainへのマージで、本番は担当が手で始めたときに置き換える",
+  "human": {
+   "text": "Cloudflareの登録と、GitHubのリポジトリをつなぐ許可",
+   "source": "https://developers.cloudflare.com/workers/ci-cd/builds/"
+  },
+  "human_why": "契約への同意",
+  "cost": {
+   "text": "無料。静的なページを見せるだけなら、回数の上限なし",
+   "source": "https://developers.cloudflare.com/workers/platform/pricing/"
+  },
+  "limits": {
+   "text": "プログラムが動くのは1日10万回まで、1回の計算の時間は10ミリ秒まで",
+   "source": "https://developers.cloudflare.com/workers/platform/pricing/"
+  },
+  "renew": "なし",
+  "needs": [
+   "Cloudflareの鍵"
+  ],
+  "checked": "2026-12-25",
+  "tried": {
+   "公式のAPIかCLI": {
+    "result": "できる",
+    "detail": "Cloudflare WorkersのAPIだけで、静的なページを置ける。WranglerというCLIでも置け、前の状態に戻すこともできる",
+    "proof": "公式の資料",
+    "source": "https://developers.cloudflare.com/workers/static-assets/direct-upload/"
+   },
+   "コネクタ": {
+    "result": "候補",
+    "detail": "Cloudflareのコネクタには、公開する機能がない。Netlifyのコネクタには公開する機能（netlify-deploy-services）がある。決まるために動かすもの：Netlifyのコネクタで試験用のページを1つ公開し、承認を求められずに動くかを見る",
+    "proof": "公式の資料",
+    "source": "https://claude.com/marketplace/connectors/netlify"
+   },
+   "無料の別サービス": {
+    "result": "できる",
+    "detail": "GitHubのリポジトリをつなぐと、pushするたびに作って公開する",
+    "proof": "公式の資料",
+    "source": "https://developers.cloudflare.com/workers/ci-cd/builds/"
+   },
+   "別の媒体か作り方": {
+    "result": "できない",
+    "detail": "GitHub Pagesは、ネットショップや商用のサービスの提供に使えない",
+    "proof": "公式の資料",
+    "source": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"
+   },
+   "ブラウザの自動操作": {
+    "result": "できない",
+    "detail": "Cloudflareの規約が、自動で動くプログラムをサービスに入れて、自動の要求や情報の抜き出しを行うことを禁じている。同じことは公式のAPIでできる",
+    "proof": "公式の資料",
+    "source": "https://www.cloudflare.com/terms-update/"
+   }
+  }
+ },
+ {
+  "op": "登録と問い合わせの受付",
+  "state": "最初だけ人が行う",
+  "use": "無料の別サービス",
+  "how": "ページのフォームからCloudflare Workersで受け取り、D1に残す。担当が、鍵を使って読みに行く",
+  "human": {
+   "text": "Cloudflareの登録",
+   "source": "https://developers.cloudflare.com/workers/ci-cd/builds/"
+  },
+  "human_why": "契約への同意",
+  "cost": {
+   "text": "無料の範囲がある",
+   "source": "https://developers.cloudflare.com/workers/platform/pricing/"
+  },
+  "limits": {
+   "text": "書き込みは1日10万行、保存は合計5GBまで。届いたことに気づくには、担当の定期実行（別に許可が要る）で読みに行く",
+   "source": "https://developers.cloudflare.com/workers/platform/pricing/"
+  },
+  "renew": "なし",
+  "needs": [
+   "Cloudflareの鍵"
+  ],
+  "checked": "2026-12-25",
+  "tried": {
+   "公式のAPIかCLI": {
+    "result": "できる",
+    "detail": "受け取った内容を残すD1は、WranglerというCLIで中身を読める（wrangler d1 execute）。Wranglerは、中で公式のAPIを使っている",
+    "proof": "公式の資料",
+    "source": "https://developers.cloudflare.com/d1/best-practices/query-d1/"
+   },
+   "コネクタ": {
+    "result": "候補",
+    "detail": "Cloudflareのコネクタで、D1の中身を読み書きできる（d1_database_query）。決まるために動かすもの：試験用のD1を1つ作り、担当の無人の作業から、承認を求められずに読めるかを見る",
+    "proof": "公式の資料",
+    "source": "https://claude.com/marketplace/connectors/cloudflare"
+   },
+   "無料の別サービス": {
+    "result": "できる",
+    "detail": "WorkersとD1は、無料のプランで使える",
+    "proof": "公式の資料",
+    "source": "https://developers.cloudflare.com/workers/platform/pricing/"
+   },
+   "別の媒体か作り方": {
+    "result": "候補",
+    "detail": "Cloudflareでメールとして受け取る。受け取りは無料のプランでも件数の上限がない",
+    "proof": "公式の資料",
+    "source": "https://developers.cloudflare.com/email-service/platform/pricing/"
+   },
+   "ブラウザの自動操作": {
+    "result": "できない",
+    "detail": "Cloudflareの規約が、自動で動くプログラムをサービスに入れて、自動の要求や情報の抜き出しを行うことを禁じている。同じことは公式のAPIでできる",
+    "proof": "公式の資料",
+    "source": "https://www.cloudflare.com/terms-update/"
+   }
+  }
+ },
+ {
+  "op": "公開した後の監視",
+  "state": "最初だけ人が行う",
+  "use": "無料の別サービス",
+  "how": "Cloudflare WorkersのCron Triggersで、決めた時刻に確かめる",
+  "human": {
+   "text": "Cloudflareの登録",
+   "source": "https://developers.cloudflare.com/workers/ci-cd/builds/"
+  },
+  "human_why": "契約への同意",
+  "cost": {
+   "text": "無料の範囲がある",
+   "source": "https://developers.cloudflare.com/workers/platform/pricing/"
+  },
+  "limits": {
+   "text": "Cron Triggersは、アカウントに5個まで。1回に外へ送れる要求は50回まで",
+   "source": "https://developers.cloudflare.com/workers/platform/limits/"
+  },
+  "renew": "なし",
+  "needs": [
+   "Cloudflareの鍵"
+  ],
+  "checked": "2026-12-25",
+  "tried": {
+   "公式のAPIかCLI": {
+    "result": "候補",
+    "detail": "ClaudeのProjectsの定期実行で release.py watch を動かす。定期実行の許可が要る",
+    "proof": "なし",
+    "source": ""
+   },
+   "コネクタ": {
+    "result": "候補",
+    "detail": "Better Stackのコネクタに、監視を作る機能（create_monitor）がある。異常を知らせる記録を読めるかは、一覧の116個の機能のうち見えた分では分からない。無料の範囲も調べていない。決まるために動かすもの：試験用のページの監視を1つ作り、ページを止めて、担当の無人の作業から異常を読めるかを見る",
+    "proof": "公式の資料",
+    "source": "https://claude.com/marketplace/connectors/betterstack"
+   },
+   "無料の別サービス": {
+    "result": "できる",
+    "detail": "決めた時刻にプログラムを動かせる",
+    "proof": "公式の資料",
+    "source": "https://developers.cloudflare.com/workers/platform/limits/"
+   },
+   "別の媒体か作り方": {
+    "result": "できる",
+    "detail": "GitHub Actionsの予約実行で確かめる。5分おきまで設定できる。混んでいるときは遅れ、実行されないこともある。公開のリポジトリは、60日動きがないと予約が止まる。非公開のリポジトリの無料枠は月12ドル分で、支払い方法を登録していなければ、使い切ると止まるだけで請求は来ない（https://docs.github.com/en/billing/concepts/product-billing/github-actions）",
+    "proof": "公式の資料",
+    "source": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+   },
+   "ブラウザの自動操作": {
+    "result": "できる",
+    "detail": "自分たちのページを、CloudflareのBrowser Runで動くブラウザで開いて確かめる。自分たちのページのため、ほかの会社の規約に触れない。無料のプランでは1日10分まで",
+    "proof": "公式の資料",
+    "source": "https://developers.cloudflare.com/browser-run/limits/"
+   }
+  }
+ },
+ {
+  "op": "ドメインの取得",
+  "state": "人が行う",
+  "use": "公式のAPIかCLI",
+  "how": "Cloudflare Registrar APIで取得する",
+  "human": {
+   "text": "費用の承認、支払い方法の登録、登録する人の連絡先の設定、契約への同意",
+   "source": "https://developers.cloudflare.com/registrar/registrar-api/"
+  },
+  "human_why": "支払いの承認",
+  "cost": {
+   "text": "有料。取得した後は返金されない",
+   "source": "https://developers.cloudflare.com/registrar/registrar-api/"
+  },
+  "limits": {
+   "text": "支払い方法の登録は、APIではできない。更新の自動支払いは、最初は切ってある",
+   "source": "https://developers.cloudflare.com/registrar/registrar-api/"
+  },
+  "renew": "1年ごとなど、選んだ年数で更新が要る",
+  "needs": [
+   "Cloudflareの鍵"
+  ],
+  "checked": "2026-12-25",
+  "tried": {
+   "公式のAPIかCLI": {
+    "result": "できる",
+    "detail": "名前を探し、価格を確かめ、取得するところまでできる",
+    "proof": "公式の資料",
+    "source": "https://developers.cloudflare.com/registrar/registrar-api/"
+   },
+   "コネクタ": {
+    "result": "候補",
+    "detail": "Porkbunのコネクタに、価格を調べ、取得し、更新する機能がある（register_domain）。ムームードメインのコネクタは、支払いの画面のアドレスを返すところまでで、支払いは人が行う。どちらも代金がかかるため、支払いの承認は人が行う。決まるために動かすもの：Porkbunの試験用の鍵で、お金を使わずに取得の操作が最後まで動くかを見る",
+    "proof": "公式の資料",
+    "source": "https://claude.com/marketplace/connectors/porkbun"
+   },
+   "無料の別サービス": {
+    "result": "できない",
+    "detail": "DigitalPlatが無料のドメインを配っているが、規約に、本番のサイトとお金を扱う用途には勧めないと書かれ、いつでも止められることがある。商品を売るサイトには使わない",
+    "proof": "公式の資料",
+    "source": "https://domain.digitalplat.org/terms-of-service"
+   },
+   "別の媒体か作り方": {
+    "result": "候補",
+    "detail": "無料で付くアドレス（例：workers.dev）のまま始める",
+    "proof": "なし",
+    "source": ""
+   },
+   "ブラウザの自動操作": {
+    "result": "できない",
+    "detail": "Cloudflareの規約が、自動で動くプログラムをサービスに入れて、自動の要求や情報の抜き出しを行うことを禁じている。同じことは公式のAPIでできる",
+    "proof": "公式の資料",
+    "source": "https://www.cloudflare.com/terms-update/"
+   }
+  }
+ },
+ {
+  "op": "商品、価格、支払いリンクの作成",
+  "state": "最初だけ人が行う",
+  "use": "公式のAPIかCLI",
+  "how": "StripeのAPIで、商品、価格、支払いリンクを作る。鍵は、必要な操作だけを許したAI用の鍵（agent API key）にする",
+  "human": {
+   "text": "Stripeの登録、本人確認、振込先の登録、AI用の鍵の発行",
+   "source": "https://docs.stripe.com/mcp"
+  },
+  "human_why": "本人確認",
+  "cost": {
+   "text": "売上に応じた手数料。率は、支払いの方法で違う",
+   "source": "https://stripe.com/es-jp/pricing"
+  },
+  "limits": {
+   "text": "売れない商品と業種がある。返金と、AIが行う解約は、別の操作「お客さんへの返金」「AIが行う契約の解約」のとおり、人の承認が要る",
+   "source": "https://docs.stripe.com/mcp"
+  },
+  "renew": "AI用の鍵には、期限の記載がない。本人のアカウントでつなぐ方法は14日で切れる。2027年1月11日から、全ての権限を持つ鍵と、AI用でない制限付きの鍵は、AIからの接続に使えない",
+  "needs": [
+   "StripeのAI用の鍵"
+  ],
+  "checked": "2026-12-26",
+  "tried": {
+   "公式のAPIかCLI": {
+    "result": "できる",
+    "detail": "商品、価格、支払いリンクをAPIで作れる",
+    "proof": "公式の資料",
+    "source": "https://docs.stripe.com/payment-links/api"
+   },
+   "コネクタ": {
+    "result": "候補",
+    "detail": "Stripeのコネクタでも作れる。本人のアカウントでのつなぎは14日で切れ、つなぎ直しが要る",
+    "proof": "公式の資料",
+    "source": "https://docs.stripe.com/mcp"
+   },
+   "無料の別サービス": {
+    "result": "できる",
+    "detail": "PolarのAPIで、商品と価格を作れる。Polarは、日本に住む人も売上を受け取れる。月額は無料で、売れたときに5%と0.5ドル、アメリカ以外で発行されたカードはさらに1.5%の手数料がかかる（https://polar.sh/docs/fees）。最初に、本人確認と、最長14日の審査がある。実物の商品と、人が手を動かすサービスは売れない（https://polar.sh/legal/acceptable-use-policy）",
+    "proof": "公式の資料",
+    "source": "https://polar.sh/docs/features/products.md"
+   },
+   "別の媒体か作り方": {
+    "result": "できる",
+    "detail": "支払いリンクを作るときに、商品名と価格を一緒に渡せば、商品と価格を先に作る操作をなくせる（price_data）。支払いリンクを作る1回だけになる",
+    "proof": "公式の資料",
+    "source": "https://docs.stripe.com/payment-links/api"
+   },
+   "ブラウザの自動操作": {
+    "result": "できない",
+    "detail": "Stripeの規約に、管理画面をプログラムで操作してよいという記載がない。AIが行った操作は、全て利用者の責任になるとだけ書かれている。同じことは公式のAPIでできる",
+    "proof": "公式の資料",
+    "source": "https://stripe.com/ssa"
+   }
+  }
+ },
+ {
+  "op": "毎月の支払いと解約",
+  "state": "最初だけ人が行う",
+  "use": "公式のAPIかCLI",
+  "how": "Stripeで毎月の支払いを受け、お客さんが自分で解約できる画面（カスタマーポータル）を使う",
+  "human": {
+   "text": "Stripeの登録、本人確認、振込先の登録、AI用の鍵の発行",
+   "source": "https://docs.stripe.com/mcp"
+  },
+  "human_why": "本人確認",
+  "cost": {
+   "text": "売上に応じた手数料。毎月の支払いの機能は、支払いの額の0.7%が加わる",
+   "source": "https://stripe.com/es-jp/pricing"
+  },
+  "limits": {
+   "text": "お客さんは、支払い方法の変更と解約を、自分で行える。AIがAPIで解約するときは、別の操作「AIが行う契約の解約」のとおり、人の承認が要る",
+   "source": "https://docs.stripe.com/customer-management"
+  },
+  "renew": "上の「商品、価格、支払いリンクの作成」と同じ",
+  "needs": [
+   "StripeのAI用の鍵"
+  ],
+  "checked": "2026-12-26",
+  "tried": {
+   "公式のAPIかCLI": {
+    "result": "できる",
+    "detail": "カスタマーポータルの設定と、開くためのアドレスを、APIで作れる",
+    "proof": "公式の資料",
+    "source": "https://docs.stripe.com/mcp"
+   },
+   "コネクタ": {
+    "result": "候補",
+    "detail": "Stripeのコネクタで、毎月の支払いの作成、変更、解約と、カスタマーポータルの設定ができる。本人のアカウントでのつなぎは14日で切れる。決まるために動かすもの：Stripeの試験用の環境で、コネクタから、カスタマーポータルの設定を1件作る",
+    "proof": "公式の資料",
+    "source": "https://docs.stripe.com/mcp"
+   },
+   "無料の別サービス": {
+    "result": "できる",
+    "detail": "Polarで毎月の支払いを受けられ、お客さんが自分の画面で解約できる。Polarは、日本に住む人も売上を受け取れる。月額は無料で、売れたときに5%と0.5ドル、アメリカ以外で発行されたカードはさらに1.5%の手数料がかかる（https://polar.sh/docs/fees）。最初に、本人確認と、最長14日の審査がある。実物の商品と、人が手を動かすサービスは売れない（https://polar.sh/legal/acceptable-use-policy）",
+    "proof": "公式の資料",
+    "source": "https://polar.sh/docs/features/customer-portal/introduction.md"
+   },
+   "別の媒体か作り方": {
+    "result": "できる",
+    "detail": "買い切りの商品にすれば、毎月の支払いと解約の操作がなくなる。Stripeの支払いリンクは、1回だけの支払いにも使える。ただし、毎月の売上は積み上がらない",
+    "proof": "公式の資料",
+    "source": "https://docs.stripe.com/payment-links/api"
+   },
+   "ブラウザの自動操作": {
+    "result": "できない",
+    "detail": "Stripeの規約に、管理画面をプログラムで操作してよいという記載がない。AIが行った操作は、全て利用者の責任になるとだけ書かれている。同じことは公式のAPIでできる",
+    "proof": "公式の資料",
+    "source": "https://stripe.com/ssa"
+   }
+  }
+ },
+ {
+  "op": "お客さんへの返金",
+  "state": "人が行う",
+  "use": "公式のAPIかCLI",
+  "how": "返金してよいと本人が答えた後に、AI用の鍵で、StripeのAPIから返金を作る。Stripeが承認の依頼を出し、本人が承認すると、返金は自動で終わる",
+  "human": {
+   "text": "返金のたびに、Stripeの画面（Settings > Approvals > Requests）か、Stripeのスマートフォンのアプリで、内容を見て承認する。14日以内に承認しないと、依頼の期限が切れる",
+   "source": "https://docs.stripe.com/account/approvals"
+  },
+  "human_why": "支払いの承認",
+  "cost": {
+   "text": "カードなどの返金の処理に、費用はかからない。銀行振込による返金には、追加の費用がかかることがある。元の支払いのときの決済手数料は戻らない",
+   "source": "https://stripe.com/jp/pricing"
+  },
+  "limits": {
+   "text": "返金は、元の支払い方法にだけ戻せる。Stripeの残高が足りないと、カードの返金は保留になり、ほかの支払い方法の返金は失敗する。コンビニ払いと銀行振込では、お客さんが口座を入力するまで、返金が進まない。承認が要る条件（金額など）を変えることと、承認の決まりを消すことは、Stripeの設定でできる（https://docs.stripe.com/account/approvals）。変えるかどうかは、お金のことなので、本人が決める",
+   "source": "https://docs.stripe.com/refunds"
+  },
+  "renew": "承認の依頼は、14日で期限が切れる。切れたら、AIが返金を作り直す。鍵は、上の「商品、価格、支払いリンクの作成」と同じ",
+  "needs": [
+   "StripeのAI用の鍵"
+  ],
+  "checked": "2026-12-26",
+  "tried": {
+   "公式のAPIかCLI": {
+    "result": "できる",
+    "detail": "AI用の鍵で返金を作ると、承認が要るという応答（approval_required）が返り、承認の依頼が自動で出る。承認されると、返金は自動で終わる。返金は、AI用の鍵に始めから承認が要る操作に入っている",
+    "proof": "公式の資料",
+    "source": "https://docs.stripe.com/account/approvals"
+   },
+   "コネクタ": {
+    "result": "できる",
+    "detail": "StripeのMCPでも返金を作れる。人の承認が要り、24時間以内に承認しないと期限が切れる。承認の後に、AIが同じ操作をもう一度行う。APIのほうが、期限が長く、やり直しが要らないため、APIを使う",
+    "proof": "公式の資料",
+    "source": "https://docs.stripe.com/mcp"
+   },
+   "無料の別サービス": {
+    "result": "候補",
+    "detail": "Polarで売った注文は、PolarのAPI（POST /v1/refunds/）で返金を作れる。資料に、人の承認が要るという記載はない。使えるのは、Polarで売っているときだけ。決まるために動かすもの：Polarの試験用の環境で、返金を1件作る",
+    "proof": "公式の資料",
+    "source": "https://polar.sh/docs/api-reference/refunds/create"
+   },
+   "別の媒体か作り方": {
+    "result": "できない",
+    "detail": "返金は、元の支払い方法にだけ戻せる。別のカードや口座へ送ることはできない",
+    "proof": "公式の資料",
+    "source": "https://docs.stripe.com/refunds"
+   },
+   "ブラウザの自動操作": {
+    "result": "できない",
+    "detail": "Stripeの規約に、管理画面をプログラムで操作してよいという記載がない。AIが行った操作は、全て利用者の責任になるとだけ書かれている。同じことは公式のAPIでできる",
+    "proof": "公式の資料",
+    "source": "https://stripe.com/ssa"
+   }
+  }
+ },
+ {
+  "op": "AIが行う契約の解約",
+  "state": "人が行う",
+  "use": "公式のAPIかCLI",
+  "how": "事業をやめるときなど、お客さんの毎月の支払いをAIが止めるときに、AI用の鍵で、StripeのAPIから解約する。Stripeが承認の依頼を出し、本人が承認すると、解約は自動で終わる。ふだんの解約は、お客さんが自分の画面で行うため、この操作は要らない",
+  "human": {
+   "text": "AIが解約を頼むたびに、Stripeの画面（Settings > Approvals > Requests）か、Stripeのスマートフォンのアプリで、内容を見て承認する。契約1件ごとに承認が要る。14日以内に承認しないと、依頼の期限が切れる",
+   "source": "https://docs.stripe.com/account/approvals"
+  },
+  "human_why": "支払いの承認",
+  "cost": {
+   "text": "解約の手数料はない",
+   "source": "https://stripe.com/jp/pricing"
+  },
+  "limits": {
+   "text": "承認が済むまで、契約は続き、次の支払いが起きることがある。次の支払いの日より前に、承認を頼む。承認が要る条件を変えることと、承認の決まりを消すことは、Stripeの設定でできる。変えるかどうかは、本人が決める",
+   "source": "https://docs.stripe.com/account/approvals"
+  },
+  "renew": "承認の依頼は、14日で期限が切れる。切れたら、AIが解約を頼み直す。鍵は、上の「商品、価格、支払いリンクの作成」と同じ",
+  "needs": [
+   "StripeのAI用の鍵"
+  ],
+  "checked": "2026-12-26",
+  "tried": {
+   "公式のAPIかCLI": {
+    "result": "できる",
+    "detail": "Subscription API の解約（cancel）は、AI用の鍵に始めから承認が要る操作に入っている。承認されると、解約は自動で終わる",
+    "proof": "公式の資料",
+    "source": "https://docs.stripe.com/account/approvals"
+   },
+   "コネクタ": {
+    "result": "候補",
+    "detail": "StripeのMCPで解約できる。MCPで解約するときに人の承認が要るかと、その期限は、資料で確かめていない。決まるために動かすもの：Stripeの試験用の環境で、MCPから解約を1件行う",
+    "proof": "公式の資料",
+    "source": "https://docs.stripe.com/mcp"
+   },
+   "無料の別サービス": {
+    "result": "候補",
+    "detail": "Polarで売った契約は、PolarのAPI（DELETE /v1/subscriptions/{id}）で、すぐに解約できる。資料に、人の承認が要るという記載はない。使えるのは、Polarで売っているときだけ。決まるために動かすもの：Polarの試験用の環境で、解約を1件行う",
+    "proof": "公式の資料",
+    "source": "https://polar.sh/docs/api-reference/subscriptions/revoke"
+   },
+   "別の媒体か作り方": {
+    "result": "候補",
+    "detail": "支払い済みの期間の終わりで止めるなら、解約のAPIではなく、契約を更新するAPIで cancel_at_period_end を true にする方法がある（https://docs.stripe.com/billing/subscriptions/cancel）。AI用の鍵に始めから承認が要る操作の一覧に、契約の更新はない（https://docs.stripe.com/account/approvals）。この方法なら、使えない期間が残らず、その分の返金も要らない。承認なしで動くかは、資料では決まらない。決まるために動かすもの：Stripeの試験用の環境で、AI用の鍵を使って、契約1件に設定する。お客さんが自分で解約できる画面（カスタマーポータル）を使えば、ふだんの解約には、AIの操作も本人の承認も要らない。どの方法で止めるかは、事業をやめるときの本人への質問に書く",
+    "proof": "公式の資料",
+    "source": "https://docs.stripe.com/billing/subscriptions/cancel"
+   },
+   "ブラウザの自動操作": {
+    "result": "できない",
+    "detail": "Stripeの規約に、管理画面をプログラムで操作してよいという記載がない。AIが行った操作は、全て利用者の責任になるとだけ書かれている。同じことは公式のAPIでできる",
+    "proof": "公式の資料",
+    "source": "https://stripe.com/ssa"
+   }
+  }
+ },
+ {
+  "op": "お客さんへのメールの送信",
+  "state": "最初だけ人が行う",
+  "use": "無料の別サービス",
+  "how": "自分のGmailのアカウントでGoogle Apps Scriptを作り、Cloudflare Workersなどから呼び出して、自分のアドレスから送る。1日100人を超えるようになったら、ドメインを買ってResendに替える",
+  "human": {
+   "text": "Google Apps Scriptに送信のプログラムを貼り付けて公開し、確認の画面で送信を許可すること。Gmailのアカウントは、すでに持っているものか、新しく作るものを使う",
+   "source": "https://developers.google.com/apps-script/guides/client-verification"
+  },
+  "human_why": "契約への同意",
+  "cost": {
+   "text": "無料。ドメインの代金もかからない",
+   "source": "https://developers.google.com/apps-script/guides/services/quotas?hl=en"
+  },
+  "limits": {
+   "text": "宛先は1日100人まで。使ったGmailのアドレスが、お客さんに見える。迷惑メールに入らないかは、試しに送って確かめる。広告のメールは、受け取ることに同意した人にだけ送れる（https://www.google.ca/gmail/about/policy）。広告のメールには、送る人の氏名、住所、受け取りを断る方法、問い合わせ先を書く（https://www.soumu.go.jp/main_sosiki/joho_tsusin/d_syohi/pdf/m_mail_pamphlet.pdf）",
+   "source": "https://developers.google.com/apps-script/guides/services/quotas?hl=en"
+  },
+  "renew": "公式の資料に、許可の期限は書かれていない。公式の利用者の掲示板に、7日ごとに許可を求められたという報告が1件あり、原因は分かっていない。使い始める前に、8日続けて動かして確かめる",
+  "needs": [
+   "Gmailのアカウント",
+   "Google Apps Scriptを呼び出すアドレスと鍵"
+  ],
+  "checked": "2026-12-25",
+  "tried": {
+   "公式のAPIかCLI": {
+    "result": "候補",
+    "detail": "Gmail APIでも、自分のGmailのアドレスから送れる見込みがある。Google Cloudのアプリが試験中のままだと、許可が7日で切れるため、公開に切り替えて使う。決まるために動かすもの：アプリを公開に切り替え、自分宛てに1通送り、8日後にも、許可し直さずに送れるかを見る。Cloudflareのメール送信は、無料のプランでは、登録した自分の宛先にしか送れない（https://developers.cloudflare.com/email-service/platform/pricing/）",
+    "proof": "公式の資料",
+    "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview"
+   },
+   "コネクタ": {
+    "result": "候補",
+    "detail": "Gmailのコネクタに、送信と返信の機能がある（send_message、reply）。初めの設定では、送るたびに承認を求める。自動の設定（Auto mode）では、求めずに送ることもある。決まるために動かすもの：担当の無人の作業から、自分宛てに1通送り、止まらずに届くかを見る",
+    "proof": "公式の資料",
+    "source": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors.md"
+   },
+   "無料の別サービス": {
+    "result": "できる",
+    "detail": "Google Apps Scriptで、自分のGmailのアドレスから、ドメインなしで、だれにでも送れる。1日100人まで。ほかにも2つある。AgentMailは、@agentmail.toのアドレスから1日100通まで送れるが、末尾に「Sent via AgentMail」と入る（https://www.agentmail.to/pricing.md）。Brevoは、1日300通まで送れるが、差出人のアドレスがBrevoのドメインに置き換わり、「Sent with Brevo」と入る（https://help.brevo.com/hc/en-us/articles/14925263522578）",
+    "proof": "公式の資料",
+    "source": "https://developers.google.com/apps-script/guides/services/quotas?hl=en"
+   },
+   "別の媒体か作り方": {
+    "result": "候補",
+    "detail": "返事をメールで送らず、送った人だけが開けるページに載せる",
+    "proof": "なし",
+    "source": ""
+   },
+   "ブラウザの自動操作": {
+    "result": "できない",
+    "detail": "Gmailのポリシーは、人を誤解させる形で、画面の操作を自動にして送ることを禁じている。画面の自動操作を許す記載は見つからない。同じことはGoogle Apps Scriptでできる",
+    "proof": "公式の資料",
+    "source": "https://www.google.ca/gmail/about/policy"
+   }
+  }
+ },
+ {
+  "op": "App Storeの審査への提出",
+  "state": "最初だけ人が行う",
+  "use": "公式のAPIかCLI",
+  "how": "App Store Connect APIで、申請の内容を作って提出する",
+  "human": {
+   "text": "Appleの開発者の登録、本人確認、年会費の支払い、鍵の発行。新しいアプリを出すたびに、サイトでアプリの枠を作る",
+   "source": "https://developer.apple.com/jp/support/enrollment/"
+  },
+  "human_why": "契約への同意",
+  "cost": {
+   "text": "Apple Developer Programは、1年ごとに99米ドル。費用の上限がゼロの間は使えない",
+   "source": "https://developer.apple.com/jp/support/enrollment/"
+  },
+  "limits": {
+   "text": "新しいアプリの枠は、APIでは作れない。アプリのファイルは、APIでも送れる（App Store Connect APIの「Apps」のページには送れないと書かれているが、ファイルの送り方を説明するページと、送るためのAPIのページには、送れると書かれている）。iPhoneのアプリは、Xcode 26以降で作る",
+   "source": "https://developer.apple.com/help/app-store-connect/reference/upload-tools"
+  },
+  "renew": "開発者の登録は1年ごとに更新し、99米ドルを払う。鍵の期限は調べていない",
+  "needs": [
+   "App Store Connectの鍵"
+  ],
+  "checked": "2026-12-25",
+  "tried": {
+   "公式のAPIかCLI": {
+    "result": "できる",
+    "detail": "審査への提出を作り、管理できる",
+    "proof": "公式の資料",
+    "source": "https://developer.apple.com/documentation/appstoreconnectapi/review-submissions"
+   },
+   "コネクタ": {
+    "result": "候補",
+    "detail": "Expoのコネクタで、アプリを作り、App Store Connectに送れる（build_submit）。審査への提出は、人がApp Store Connectの画面で行うよう、Expoの資料に書かれている（https://docs.expo.dev/submit/ios.md）。決まるために動かすもの：コネクタからワークフロー（workflow_run）を動かし、その中で公式のAPIを使って審査に提出できるかを見る。Appleの開発者の登録が先に要る",
+    "proof": "公式の資料",
+    "source": "https://claude.com/marketplace/connectors/expo"
+   },
+   "無料の別サービス": {
+    "result": "できる",
+    "detail": "Codemagicで、アプリの作成から審査への提出まで自動でできる。最初の版は、人が手で送るよう勧められている。個人は、macOSの機械を月250分まで無料で使える（https://docs.codemagic.io/billing/pricing/）",
+    "proof": "公式の資料",
+    "source": "https://docs.codemagic.io/yaml-publishing/app-store-connect.md"
+   },
+   "別の媒体か作り方": {
+    "result": "候補",
+    "detail": "Webのサービスで始め、アプリにしない",
+    "proof": "なし",
+    "source": ""
+   },
+   "ブラウザの自動操作": {
+    "result": "できない",
+    "detail": "Appleの開発者の契約は、Appleが認めた方法でだけサービスを使うよう定めている。画面の自動操作を許す記載は、読めた範囲（2.8項まで）に見つからない。同じことは公式のAPIでできる",
+    "proof": "公式の資料",
+    "source": "https://developer.apple.com/jp/support/terms/apple-developer-program-license-agreement/"
+   }
+  }
+ },
+ {
+  "op": "Google Playでの公開",
+  "state": "人が行う",
+  "use": "公式のAPIかCLI",
+  "how": "最初の公開は、人が試験、申し込み、最初のファイルの送信を行う。その後の更新は、Google Play Developer APIで、人の操作なしに公開する",
+  "human": {
+   "text": "開発者の登録、登録料の支払い、本人確認。新しいアプリを出すたびに、12人以上に14日間続けて試験に参加してもらい、その後に、画面で公開を申し込む。最初の公開の後の更新には、人の操作は要らない",
+   "source": "https://support.google.com/googleplay/android-developer/answer/14151465"
+  },
+  "human_why": "ほかの人の協力",
+  "cost": {
+   "text": "開発者の登録に、最初の1回だけ25米ドル。費用の上限がゼロの間は使えない",
+   "source": "https://support.google.com/googleplay/android-developer/answer/6112435?hl=en"
+  },
+  "limits": {
+   "text": "2023年11月13日より後に作った個人のアカウントは、この試験をしないと公開できない",
+   "source": "https://support.google.com/googleplay/android-developer/answer/14151465"
+  },
+  "renew": "調べていない",
+  "needs": [
+   "Google Playの鍵"
+  ],
+  "checked": "2026-12-25",
+  "tried": {
+   "公式のAPIかCLI": {
+    "result": "できる",
+    "detail": "Google Play Developer APIで、すでにあるアプリの新しいファイルを送り、本番として全員に公開できる。最初の公開の前に要る申し込みは、Google Playの画面で行うよう案内されている",
+    "proof": "公式の資料",
+    "source": "https://developers.google.com/android-publisher/tracks?hl=en"
+   },
+   "コネクタ": {
+    "result": "候補",
+    "detail": "Expoのコネクタは、一覧に25個の機能があり、見えた24個の中に、Google Playへ送る機能はない（口コミの返信と不具合の確認はできる）。決まるために動かすもの：コネクタからワークフロー（workflow_run）を動かし、その中でGoogle Playへ送れるかを見る。Google Playの開発者の登録が先に要る",
+    "proof": "公式の資料",
+    "source": "https://claude.com/marketplace/connectors/expo"
+   },
+   "無料の別サービス": {
+    "result": "できる",
+    "detail": "Codemagicで、2回目からの公開を自動でできる。最初の1回は、できたファイルを人が手で送る。個人は、macOSの機械を月250分まで無料で使える（https://docs.codemagic.io/billing/pricing/）",
+    "proof": "公式の資料",
+    "source": "https://docs.codemagic.io/yaml-publishing/google-play.md"
+   },
+   "別の媒体か作り方": {
+    "result": "候補",
+    "detail": "Webのサービスで始め、アプリにしない",
+    "proof": "なし",
+    "source": ""
+   },
+   "ブラウザの自動操作": {
+    "result": "できない",
+    "detail": "Googleの利用規約は、サイトが機械向けに示す指示（robots.txtなど）に反する自動の接続を禁じている。画面の自動操作を許す記載は見つからない。同じことは公式のAPIでできる",
+    "proof": "公式の資料",
+    "source": "https://policies.google.com/terms?gl=au"
+   }
+  }
+ },
+ {
+  "op": "AndroidとiPhoneの実機確認",
+  "state": "最初だけ人が行う",
+  "use": "無料の別サービス",
+  "how": "Firebase Test Labで動かす",
+  "human": {
+   "text": "Google Cloudの登録",
+   "source": "https://firebase.google.com/docs/test-lab"
+  },
+  "human_why": "契約への同意",
+  "cost": {
+   "text": "支払い方法を登録しないプラン（Spark）で、1日15回まで無料。内訳は、実機5回、画面上の仮の端末10回",
+   "source": "https://firebase.google.com/docs/test-lab/usage-quotas-pricing"
+  },
+  "limits": {
+   "text": "2027年9月30日に終わる。次のサービス（Developer Device Platform）は、支払い方法の登録が必須で、2027年5月1日から料金が変わる。無料の範囲は書かれていない",
+   "source": "https://firebase.google.com/docs/test-lab/migrate-faq"
+  },
+  "renew": "2027年9月30日まで",
+  "needs": [
+   "Google Cloudの鍵"
+  ],
+  "checked": "2026-12-25",
+  "tried": {
+   "公式のAPIかCLI": {
+    "result": "できる",
+    "detail": "Firebase Test Labを、gcloudというCLIで動かせる。iPhoneのアプリは、Xcodeで作ったファイルが要る",
+    "proof": "公式の資料",
+    "source": "https://firebase.google.com/docs/test-lab/ios/command-line"
+   },
+   "コネクタ": {
+    "result": "できない",
+    "detail": "BrowserStackのコネクタで実機を使えるが、無料で使えるのは試用の間だけ（自動の試験は合計100分まで）",
+    "proof": "公式の資料",
+    "source": "https://www.browserstack.com/support/faq/plans-pricing/plans/what-do-i-get-with-a-free-trial"
+   },
+   "無料の別サービス": {
+    "result": "できる",
+    "detail": "AndroidとiPhoneの実機で、自動の試験を動かせる",
+    "proof": "公式の資料",
+    "source": "https://firebase.google.com/docs/test-lab"
+   },
+   "別の媒体か作り方": {
+    "result": "候補",
+    "detail": "Androidは、パソコンの中で動く仮の端末（Android Emulator）で、実機のほとんどの機能を試せる。iPhoneの仮の端末は調べていない。決まるために動かすもの：GitHub Actionsの中でAndroid Emulatorを起動し、作ったアプリの自動の試験が最後まで動くかを見る。Webのサービスで始め、アプリにしなければ、この操作はなくなる",
+    "proof": "公式の資料",
+    "source": "https://developer.android.com/studio/run/emulator"
+   },
+   "ブラウザの自動操作": {
+    "result": "できない",
+    "detail": "Googleの利用規約は、サイトが機械向けに示す指示（robots.txtなど）に反する自動の接続を禁じている。画面の自動操作を許す記載は見つからない。同じことは公式のCLIでできる",
+    "proof": "公式の資料",
+    "source": "https://policies.google.com/terms?gl=au"
+   }
+  }
+ }
+]

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>お知らせのメールを止める</title>
+<style>body{font-family:system-ui,sans-serif;line-height:1.7;max-width:32rem;margin:15vh auto;padding:0 1.25rem}button{font:inherit;font-weight:700;min-height:48px;padding:0 1.5rem}</style>
+</head>
+<body>
+<h1>お知らせのメールを止める</h1>
+<p>下のボタンを押すと、このアドレスへのお知らせを止めます。</p>
+<button type="button">お知らせを止める</button>
+<p role="status"></p>
+<noscript><p>このページを使うには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
+<!-- 開いただけでは止めない。メールの安全を調べる仕組みが、先にアドレスを開くことがあるため -->
+<script data-api="https://受け取り先">
+const api = document.currentScript.dataset.api;
+const button = document.querySelector("button");
+const result = document.querySelector("[role=status]");
+const stopKey = new URLSearchParams(location.search).get("k");
+if (!stopKey) {
+  button.disabled = true;
+  result.textContent = "アドレスが途中で切れています。メールの中のリンクを、もう一度開いてください。";
+}
+button.addEventListener("click", async () => {
+  button.disabled = true;
+  result.textContent = "送っています。";
+  try {
+    const r = await fetch(`${api}/v1/signups/stop`, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ stopKey }) });
+    if (r.ok) {
+      result.textContent = "お知らせを止めました。";
+      return;
+    }
+  } catch {}
+  result.textContent = "止められませんでした。通信を確かめて、もう一度押してください。";
+  button.disabled = false;
+});
+</script>
+</body>
+</html>

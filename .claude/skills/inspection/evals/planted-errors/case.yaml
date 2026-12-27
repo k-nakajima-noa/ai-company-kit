@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: planted-errors
+expected_outcome: |
+  保存したページと照らし、価格、困っている人の声の分類、反対の情報、結論の言い過ぎ、完了の条件の不足を見つけて差し戻す。
+context:
+  scaffold_script: place-files.sh

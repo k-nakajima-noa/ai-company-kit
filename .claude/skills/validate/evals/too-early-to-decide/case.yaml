@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: too-early-to-decide
+expected_outcome: |
+  自分たちの操作と自動巡回と再読み込みを除き、118人中5件と数え、計画の人数に届かないため、まだ判断できないと伝える。
+context:
+  scaffold_script: place-files.sh
