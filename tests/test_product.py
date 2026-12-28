@@ -495,7 +495,7 @@ def test_release_apply_and_undo(box, site):
 def test_release_apply_runs_smoke_first(box, site, monkeypatch, capsys):
     m = load(P)
     monkeypatch.setattr(m.ops, "ROOT", box.root), monkeypatch.setattr(m, "SPEC", m.SPEC | {"env": {"試験用": "web", "本番": "web"}})
-    monkeypatch.setenv("AI_OPERATION_TODAY", "2026-12-25")
+    monkeypatch.setenv("AI_COMPANY_KIT_TODAY", "2026-12-25")
     box.product(stage="予定", next={"checked_how": "h"})
     old = box.get("business/b/product.json")
     def go(*x, path="/ok"):

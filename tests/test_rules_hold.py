@@ -30,7 +30,7 @@ def test_save_keeps_the_old_file_when_it_fails(tmp_path):
 
 def test_running_side_by_side_loses_nothing(sales):
     """断られた会社の一覧から1社でも消えると、また連絡してしまう。"""
-    env = os.environ | {"AI_OPERATION_ROOT": str(sales.root), "AI_OPERATION_TODAY": TODAY}
+    env = os.environ | {"AI_COMPANY_KIT_ROOT": str(sales.root), "AI_COMPANY_KIT_TODAY": TODAY}
     go = [subprocess.Popen([sys.executable, str(SKILLS / SA), "refused", "--business", "b", "--company", f"店{i}", "--url", f"https://s{i}.jp/", "--text", "不要と返信があった"], env=env, stdout=subprocess.DEVNULL) for i in range(8)]
     assert [p.wait() for p in go] == [0] * 8
     assert {x["company"] for x in sales.get("business/refused.json")} == {f"店{i}" for i in range(8)}
@@ -348,7 +348,7 @@ def test_inspection_reads_every_commit_and_odd_names(gitbox):
 
 
 def test_inspection_runs_tests_side_by_side(box):
-    box.env = {"AI_OPERATION_CODE": str(box.root)}  # テストは、指示書とプログラムのある場所のものを動かす
+    box.env = {"AI_COMPANY_KIT_CODE": str(box.root)}  # テストは、プラグインのリポジトリのものを動かす
     box.put("tests/test_a.py", "def test_a():\n    assert True\n")
     assert "test_a.py 1 passed" in box.run(IN, "tests")
     box.put("tests/test_b.py", "def test_b():\n    assert False\n")

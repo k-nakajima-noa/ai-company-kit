@@ -1,0 +1,31 @@
+#!/bin/sh
+# mainへの直接pushと、鍵か本人の値の入ったcommitと、公開するリポジトリへの、名義を隠していないcommitを送らない。送った後では、GitHubの履歴に残る。
+# このファイルは、work-record のスキルのプログラムが置く。手で直しても、次に置き直される。
+top=$(git rev-parse --show-toplevel 2>/dev/null)
+tool="@INSPECTION@"
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/master)
+      echo "mainへの直接pushはできません。PRを作ってください。" >&2
+      exit 1 ;;
+  esac
+  case "$local_sha" in
+    *[!0]*) ;;
+    *) continue ;;  # ブランチを消すpush。送るcommitがない
+  esac
+  if [ ! -f "$tool" ]; then
+    echo "pushの前の検査のプログラムが見つかりません（プラグインの場所が変わりました）。inspection.py guard を動かして、仕掛けを置き直してください。pushを止めました。" >&2
+    exit 1
+  fi
+  # 今いるブランチではなく、送るcommitを調べる
+  python3 "$tool" keys --repo "$top" --head "$local_sha" >&2 </dev/null
+  code=$?
+  if [ "$code" -eq 1 ]; then
+    echo "commitの中に、鍵か本人の値があります。または、公開するリポジトリへ送るcommitの名義が、隠す用のアドレスではありません。上の文を見てください。pushを止めました。" >&2
+    exit 1
+  elif [ "$code" -ne 0 ]; then
+    echo "commitを調べられませんでした。鍵が見つかったわけではありません。上の文の原因を直すまで、pushを止めます。" >&2
+    exit 1
+  fi
+done
+exit 0

@@ -8,9 +8,10 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-SKILLS = REPO / ".claude" / "skills"
+SKILLS = REPO / "skills"
 TEMPLATE = REPO / "template"  # 記録のリポジトリに最初に置くファイル。テストは、記録の見本と自動化の一覧を、ここから読む
-sys.path.insert(0, str(REPO / ".claude" / "lib"))
+os.environ.setdefault("AI_COMPANY_KIT_ROOT", str(TEMPLATE))  # 記録の場所が決まっていない環境では、ひな形を使う。決まっていないと、部品は読み込みの時点で止まる
+sys.path.insert(0, str(REPO / "lib"))
 import ops  # noqa: E402
 
 TODAY = "2026-12-25"
@@ -34,7 +35,7 @@ class Box:
         self.env: dict | None = None  # スクリプトに渡す環境変数を、テストごとに変えるとき
 
     def run(self, script: str, *args, code: int | None = 0, today: str = TODAY) -> str:
-        env = os.environ | GUARD | {"AI_OPERATION_ROOT": str(self.root), "AI_OPERATION_TODAY": today} | (self.env or {})
+        env = os.environ | GUARD | {"AI_COMPANY_KIT_ROOT": str(self.root), "AI_COMPANY_KIT_TODAY": today} | (self.env or {})
         r = subprocess.run([sys.executable, str(SKILLS / script), *map(str, args)], capture_output=True, text=True, env=env, cwd=self.root)
         out = r.stdout + r.stderr
         assert "Traceback" not in out, out
@@ -62,6 +63,13 @@ class Box:
     def product(self, business: str = "b", **kw) -> None:
         self.put(f"business/{business}/product.json", {"business": business, "stage": "公開中", "names": ["Kakei", "カケイ"], "what": "領収書の写真から一覧を作る", "for_whom": "個人で働く人", "url": "https://kakei.jp/", "price": "月980円", "tax": "税込み",
                                                        "can": ["写真から日付と金額を読み取る", "5人まで使える"], "cannot": ["確定申告の書類は作らない"], "checked": "2026-12-20", "checked_how": "試験用の環境で動かした", **kw})
+
+
+@pytest.fixture(autouse=True)
+def test_identity_for_commits(monkeypatch):
+    """スクリプトが自分で作るcommitの名義を、テスト用の実在しないものにする。gitの名義が決まっていない環境でも、同じ結果にする。"""
+    for who in ("AUTHOR", "COMMITTER"):
+        monkeypatch.setenv(f"GIT_{who}_NAME", "t"), monkeypatch.setenv(f"GIT_{who}_EMAIL", "t@t.invalid")
 
 
 @pytest.fixture(autouse=True)
@@ -109,3 +117,12 @@ def commit(b: Box, message: str = "x") -> str:
     git(b.root, "add", "-A")
     git(b.root, "commit", "-q", "--allow-empty", "-m", message)
     return git(b.root, "rev-parse", "HEAD")
+
+
+@pytest.fixture(autouse=True, scope="session")
+def _global_git_config_is_untouched():
+    """テストが、動かしている人のgitの全体の設定（フックの置き場所）を書き換えていないことを、最後に確かめる。"""
+    read = lambda: subprocess.run(["git", "config", "--global", "--get", "core.hooksPath"], capture_output=True, text=True).stdout  # noqa: E731
+    before = read()
+    yield
+    assert read() == before, "テストが、gitの全体の設定の core.hooksPath を書き換えました"

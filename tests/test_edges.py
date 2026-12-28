@@ -674,19 +674,19 @@ def test_inspection_of_business_repository(gitbox, tmp_path):
     assert "| コードの検査 |" in out and "| コードの差分 |" in out and "| 設計書 | 失敗 |" in out
 
 
-# ---- 指示書の検査 ----
+# ---- 決まりと手順書の検査 ----
 
 def test_rules_edges(tmp_path):
     root = tmp_path / "r"
     good = "説明の文を、四十字より長くなるように、何をするときに使うものかまで含めて、ていねいに書いておきます。"
-    for f, text in {".claude/skills/a-one/SKILL.md": "前書きがない", ".claude/skills/b-two/SKILL.md": "---\nname: zz\ndescription: 短い\n---\n" + "行\n" * 501, ".claude/skills/c-three/x.txt": "", ".claude/skills/b-two/scripts/lost.py": "", "project/instructions.md": "あ" * 16001 + " `records/none.json`",
-                    "CLAUDE.md": f"a-one {good}", "records/bad.json": "[]"}.items():
+    for f, text in {"skills/a-one/SKILL.md": "前書きがない", "skills/b-two/SKILL.md": "---\nname: zz\ndescription: 短い\n---\n" + "行\n" * 501, "skills/c-three/x.txt": "", "skills/b-two/scripts/lost.py": "",
+                    "CLAUDE.md": f"a-one {good} `records/none.json` 利用者", "records/bad.json": "[]"}.items():
         p = root / f
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text)
-    go = lambda *a: subprocess.run([sys.executable, str(SKILLS / RU), *a], capture_output=True, text=True, env=os.environ | {"AI_OPERATION_ROOT": str(root), "AI_OPERATION_CODE": str(root)})  # noqa: E731
+    go = lambda *a: subprocess.run([sys.executable, str(SKILLS / RU), *a], capture_output=True, text=True, env=os.environ | {"AI_COMPANY_KIT_ROOT": str(root), "AI_COMPANY_KIT_CODE": str(root)})  # noqa: E731
     out = go("lint").stdout
-    for m in ("name と description がありません", "name を「b-two」に", "40〜1,024字", "行を超えて", "上限の16,000字", "SKILL.md がありません", "使われていません", "どの指示書からも", "ファイルがありません：records/none.json"):
+    for m in ("name と description がありません", "name を「b-two」に", "40〜1,024字", "行を超えて", "SKILL.md がありません", "使われていません", "ほかのどの手順書からも", "ファイルがありません：records/none.json", "CLAUDE.md:1：「利用者」は使わない言葉"):
         assert m in out, m
     assert "記録はありません" in go("rejections").stdout
 
@@ -700,7 +700,7 @@ def test_eval_materials_are_ready_to_use(skill, name, tmp_path):
     assert ready.exists() == (case / "files").exists()
     if not ready.exists():
         return
-    env = {**os.environ, "AI_OPERATION_ROOT": str(tmp_path), "AI_OPERATION_TODAY": "2026-12-25"}
+    env = {**os.environ, "AI_COMPANY_KIT_ROOT": str(tmp_path), "AI_COMPANY_KIT_TODAY": "2026-12-25"}
     done = subprocess.run(["bash", str(ready)], cwd=tmp_path, capture_output=True, text=True, env=env)
     assert done.returncode == 0, done.stderr
     for study in (tmp_path / "business/research").glob("*.json"):

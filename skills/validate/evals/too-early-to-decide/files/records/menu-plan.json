@@ -1,0 +1,114 @@
+{
+  "id": "menu-plan",
+  "group": "需要の確認",
+  "title": "メニューの多言語化の、需要を確かめる計画",
+  "status": "決定",
+  "date": "2026-12-14",
+  "by": "需要の確認の担当",
+  "order": {
+    "text": "メニューの多言語化に需要があるかを、作る前に確かめる計画を作ってください。\n\n完了の条件\n1. 進める基準と、やめる基準が、反応を見る前に数字で決まっている",
+    "conditions": [
+      "進める基準と、やめる基準が、反応を見る前に数字で決まっている"
+    ]
+  },
+  "sum": "紹介ページで需要を確かめる計画を作った。",
+  "result": "計画のとおりに始める。",
+  "premise": [
+    "月3万円の利益が出れば作る"
+  ],
+  "problem": [
+    "作る前に需要を確かめたい"
+  ],
+  "ask": [
+    {
+      "decide": "この計画で需要を確かめてよいか",
+      "about": "需要を確かめる計画",
+      "target": "business/menu/validation.json",
+      "background": "メニューを5か国語にするサービスを、作る前に確かめる計画です。",
+      "basis": "利益の計算",
+      "choices": [
+        {
+          "name": "始める",
+          "result": "紹介ページを公開する",
+          "cost": "0円",
+          "undo": "いつでも止められる",
+          "go": true
+        },
+        {
+          "name": "始めない",
+          "result": "何も公開しない",
+          "cost": "0円",
+          "undo": "後で始められる",
+          "go": false
+        }
+      ],
+      "recommend": "始める",
+      "why": "費用がかからないため",
+      "steps": []
+    }
+  ],
+  "options": [],
+  "no_options": "紹介ページで確かめる方法だけを頼まれたため",
+  "why": [
+    [
+      "なぜこの基準か",
+      "利益の計算から決めた"
+    ],
+    [
+      "なぜ先に決めるか",
+      "結果を見て動かさないため"
+    ]
+  ],
+  "basis": [
+    {
+      "k": "計画",
+      "t": "validation.json"
+    }
+  ],
+  "review": {
+    "steps": [
+      {
+        "who": "検品",
+        "res": "承認",
+        "t": "完了の条件1個を確かめ、資料1件を開いて成果物と比べました",
+        "conditions": [
+          {
+            "text": "進める基準と、やめる基準が、反応を見る前に数字で決まっている",
+            "met": "満たす",
+            "where": "validation.json の hypotheses"
+          }
+        ],
+        "opened": [
+          {
+            "what": "validation.py の rate と design の計算",
+            "compared": "validation.json の基準",
+            "match": "一致"
+          }
+        ],
+        "findings": [],
+        "blocked": [],
+        "commits": {
+          "example/records": "0000000000000000000000000000000000000000"
+        }
+      },
+      {
+        "who": "本人",
+        "res": "答え",
+        "t": "この計画で始めてください",
+        "about": "需要を確かめる計画",
+        "target": "business/menu/validation.json",
+        "print": "3c4a4142a91ddc4e",
+        "choice": "始める",
+        "go": true,
+        "asked": "79876d6f0a2d2238"
+      },
+      {
+        "who": "CEO",
+        "res": "承認",
+        "t": "承認した"
+      }
+    ]
+  },
+  "risk": [],
+  "next": "紹介ページを出す"
+}

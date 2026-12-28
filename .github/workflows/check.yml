@@ -1,4 +1,4 @@
-# PRのたびに、GitHubの側で、鍵と名義の検査、指示書の検査、全てのテストを動かす。
+# PRのたびに、GitHubの側で、鍵と名義の検査、手順書の検査、全てのテストを動かす。
 # 公開のリポジトリだけで動かす。非公開のリポジトリでは、無料の枠を使うため動かさない。
 name: check
 on:
@@ -7,28 +7,28 @@ on:
     branches: [main]
 permissions:
   contents: read
+env:
+  AI_COMPANY_KIT_ROOT: ${{ github.workspace }}/template  # 記録の場所。このリポジトリだけで検査するときは、ひな形を使う
 jobs:
   check:
     if: github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
         with:
           python-version: "3.13"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
         with:
           node-version: "22"
       - run: python3 -m pip install pytest
-      - name: テストが作るcommitの名義（テストの中だけで使う、実在しないアドレス）
-        run: git config --global user.name ci && git config --global user.email ci@example.invalid
       - name: 鍵、本人の値、commitの名義
         if: github.event_name == 'pull_request'
-        run: python3 .claude/skills/inspection/scripts/inspection.py keys --base "origin/${{ github.base_ref }}" --head "${{ github.event.pull_request.head.sha }}"
-      - name: 指示書と手順書
-        run: AI_OPERATION_ROOT="$PWD/template" python3 .claude/skills/rule-fix/scripts/rules.py lint
+        run: python3 skills/inspection/scripts/inspection.py keys --base "origin/${{ github.base_ref }}" --head "${{ github.event.pull_request.head.sha }}"
+      - name: 手順書とエージェント
+        run: python3 skills/rule-fix/scripts/rules.py lint
       - name: テスト
-        run: python3 .claude/skills/inspection/scripts/inspection.py tests
+        run: python3 skills/inspection/scripts/inspection.py tests
