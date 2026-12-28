@@ -8,10 +8,10 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-SKILLS = REPO / ".claude" / "skills"
+SKILLS = REPO / "skills"
 TEMPLATE = REPO / "template"  # 記録のリポジトリに最初に置くファイル。テストは、記録の見本と自動化の一覧を、ここから読む
 os.environ.setdefault("AI_COMPANY_KIT_ROOT", str(TEMPLATE))  # 記録の場所が決まっていない環境では、ひな形を使う。決まっていないと、部品は読み込みの時点で止まる
-sys.path.insert(0, str(REPO / ".claude" / "lib"))
+sys.path.insert(0, str(REPO / "lib"))
 import ops  # noqa: E402
 
 TODAY = "2026-12-25"
@@ -117,3 +117,12 @@ def commit(b: Box, message: str = "x") -> str:
     git(b.root, "add", "-A")
     git(b.root, "commit", "-q", "--allow-empty", "-m", message)
     return git(b.root, "rev-parse", "HEAD")
+
+
+@pytest.fixture(autouse=True, scope="session")
+def _global_git_config_is_untouched():
+    """テストが、動かしている人のgitの全体の設定（フックの置き場所）を書き換えていないことを、最後に確かめる。"""
+    read = lambda: subprocess.run(["git", "config", "--global", "--get", "core.hooksPath"], capture_output=True, text=True).stdout  # noqa: E731
+    before = read()
+    yield
+    assert read() == before, "テストが、gitの全体の設定の core.hooksPath を書き換えました"

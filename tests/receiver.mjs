@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 
-const dir = new URL("../.claude/skills/validate/assets/receiver/", import.meta.url);
+const dir = new URL("../skills/validate/assets/receiver/", import.meta.url);
 const worker = (await import(`data:text/javascript,${encodeURIComponent(readFileSync(new URL("worker.js", dir), "utf8"))}`)).default;
 const db = new DatabaseSync(":memory:");
 db.exec(readFileSync(new URL("schema.sql", dir), "utf8"));

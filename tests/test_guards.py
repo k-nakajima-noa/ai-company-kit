@@ -1237,19 +1237,29 @@ def test_new_stops_when_the_work_was_restarted_on_a_numbered_branch(gitbox):
     new("x-y", 0)
 
 
-def test_work_does_not_start_without_push_guard(gitbox):
-    """pushの前の検査が環境に入っていなければ、記録を作らず、作業を始めさせない。入っていないと、鍵の入ったcommitも、mainへの直接のpushも止まらない。"""
+def test_push_guard_is_placed_by_the_first_command(gitbox, tmp_path):
+    """pushの前の仕掛けが環境になければ、記録を始める命令が自分で置く。置けないときは、記録を作らず、作業を始めさせない。入っていないと、鍵の入ったcommitも、mainへの直接のpushも止まらない。"""
     b = gitbox
     b.run(W, "order", "--in", b.put("../order-n.txt", "調べてください。\n\n完了の条件\n1. c1\n"), "--out", b.root.parent / "order-n.json")
     new = ("new", "--id", "n", "--group", "g", "--title", "t", "--by", "調査", "--order", b.root.parent / "order-n.json")
-    b.env = {"GIT_CONFIG_VALUE_0": str(b.root / "none")}  # 検査の置き場所に、pre-push がない環境
+    b.env = {"GIT_CONFIG_VALUE_0": str(b.root / "none")}  # フックの置き場所が別に決まっていて、そこに pre-push がない環境
     out = b.run(W, *new, code=2)
-    assert "pre-push" in out and "Setup script" in out and not (b.root / "records/n.json").exists()
-    b.env = {"GIT_CONFIG_COUNT": "0"}  # 検査の置き場所が、決まっていない環境
-    assert "pre-push" in b.run(W, *new, code=2)
-    b.env = None
+    assert "pre-push" in out and "CEOへ報告" in out and not (b.root / "records/n.json").exists()
+    home = tmp_path / "home"
+    home.mkdir()
+    b.env = {"GIT_CONFIG_COUNT": "0", "HOME": str(home), "GIT_CONFIG_GLOBAL": str(home / ".gitconfig"), "GIT_CONFIG_NOSYSTEM": "1"}  # フックの置き場所が、決まっていない環境。全体の設定のファイルも、試し用にする
     b.run(W, *new)
-    assert (b.root / "records/n.json").exists()
+    hook = home / ".config/ai-company-kit/githooks/pre-push"
+    assert (b.root / "records/n.json").exists() and hook.is_file() and os.access(hook, os.X_OK)
+    assert str(SKILLS / "inspection/scripts/inspection.py") in hook.read_text() and "@INSPECTION@" not in hook.read_text()
+    assert subprocess.run(["git", "config", "--global", "core.hooksPath"], capture_output=True, text=True, env=os.environ | b.env).stdout.strip() == str(hook.parent)
+    git(b.root, "add", "-A"), git(b.root, "commit", "-qm", "n")
+    r = subprocess.run(["git", "-C", str(b.root), "push", "origin", "HEAD:main"], capture_output=True, text=True, env=os.environ | b.env | {"AI_COMPANY_KIT_ROOT": str(b.root)})
+    assert r.returncode != 0 and "mainへの直接pushはできません" in r.stderr  # 置いた仕掛けが、実際のpushで働く
+    hook.write_text("#!/bin/sh\nexit 0\n")  # プラグインが新しくなって、場所が変わったときと同じ、古い中身
+    assert "入っています" in b.run(IN, "guard") and "inspection.py" in hook.read_text()  # 置き直す
+    b.env = None
+    assert "環境の側で入っています" in b.run(IN, "guard")  # 環境の側で入れた仕掛けは、書き換えない
 
 
 def test_main_is_fetched_before_running(gitbox, box, monkeypatch):
@@ -1271,47 +1281,59 @@ def test_main_is_fetched_before_running(gitbox, box, monkeypatch):
     (box.root / "plain").mkdir()
     assert ops.behind_main() is False
 
-# ---- 指示書のリポジトリと、記録のリポジトリを分けて使う
+# ---- 記録を書く場所は、印のファイルで探す
+
+
+def where(cwd, **env):
+    """その場所で部品を読み込んだときの、記録の場所。"""
+    lib = Path(SKILLS).parent / "lib"
+    base = {k: v for k, v in os.environ.items() if k != "AI_COMPANY_KIT_ROOT"} | env
+    return subprocess.run([sys.executable, "-c", f"import sys; sys.path.insert(0, {str(lib)!r}); import ops; print(ops.ROOT)"], capture_output=True, text=True, env=base, cwd=cwd)
 
 
 def test_data_root_is_found_by_the_mark(tmp_path):
-    """記録を書く場所は、指示書のリポジトリの隣に並ぶ、印のファイルのあるリポジトリ。なければ止まり、指示書のリポジトリの中には書かない。2つあれば、取り違えないように止まる。"""
-    code, lib = tmp_path / "code", Path(SKILLS).parent / "lib"
-    code.mkdir()
-    env = {k: v for k, v in os.environ.items() if k != "AI_COMPANY_KIT_ROOT"} | {"AI_COMPANY_KIT_CODE": str(code)}
-    where = lambda: subprocess.run([sys.executable, "-c", f"import sys; sys.path.insert(0, {str(lib)!r}); import ops; print(ops.ROOT)"], capture_output=True, text=True, env=env)  # noqa: E731
-    r = where()
-    assert r.returncode != 0 and "記録のリポジトリが見つかりません" in r.stderr and "README.md" in r.stderr  # 隣になければ、止まる
-    (code / "records").mkdir(), (code / ops.DATA_MARK).write_text("")
-    assert where().returncode != 0  # 指示書のリポジトリ自身に印と records/ があっても、そこには書かない
-    (tmp_path / "other").mkdir(), (tmp_path / "data").mkdir(), (tmp_path / "data" / ops.DATA_MARK).write_text("")
-    assert where().stdout.strip() == str(tmp_path / "data")
+    """記録を書く場所は、今いる場所か上のフォルダ、今いるフォルダの直下、今いるリポジトリの隣の順に、印のファイルで探す。なければ止まる。2つあれば、取り違えないように止まる。"""
+    data, shop, other = tmp_path / "data", tmp_path / "shop", tmp_path / "other"
+    for d in (data / "records", shop / "src", shop / ".git", other):
+        d.mkdir(parents=True)
+    r = where(shop)
+    assert r.returncode == 2 and "記録のリポジトリが見つかりません" in r.stderr and "最初の設定" in r.stderr
+    (data / ops.DATA_MARK).write_text("")
+    for cwd in (data, data / "records", tmp_path, shop, shop / "src"):  # 記録のリポジトリの中、リポジトリを並べたフォルダ、事業のリポジトリの中
+        assert where(cwd).stdout.strip() == str(data), cwd
     (tmp_path / "data2").mkdir(), (tmp_path / "data2" / ops.DATA_MARK).write_text("")
-    r = where()
-    assert r.returncode != 0 and "2つ以上" in r.stderr and "AI_COMPANY_KIT_ROOT" in r.stderr
-    env["AI_COMPANY_KIT_ROOT"] = str(tmp_path / "other")
-    assert where().stdout.strip() == str(tmp_path / "other")
+    r = where(shop)
+    assert r.returncode == 2 and "2つ以上" in r.stderr and "AI_COMPANY_KIT_ROOT" in r.stderr
+    assert where(data).stdout.strip() == str(data)  # 中にいるときは、迷わない
+    assert where(shop, AI_COMPANY_KIT_ROOT=str(other)).stdout.strip() == str(other)
 
 
-def test_record_is_not_written_into_the_rule_repository(tmp_path):
-    """記録のリポジトリを加え忘れたまま、作業の記録を作る命令を動かしても、指示書のリポジトリの中にファイルができない。"""
+def test_template_of_the_plugin_is_not_taken_for_records(tmp_path):
+    """プラグインのリポジトリの中で動かしても、ひな形（template/）を、記録の場所と取り違えない。"""
+    kit = tmp_path / "kit"
+    for d in (kit / ".claude-plugin", kit / "template", kit / ".git"):
+        d.mkdir(parents=True)
+    (kit / "template" / ops.DATA_MARK).write_text("")
+    r = where(kit)
+    assert r.returncode == 2 and "見つかりません" in r.stderr
+
+
+def test_record_is_not_written_without_a_record_repository(tmp_path):
+    """記録のリポジトリがない場所で、作業の記録を作る命令を動かしても、ファイルができない。"""
     code = tmp_path / "code"
     code.mkdir()
-    env = {k: v for k, v in os.environ.items() if k != "AI_COMPANY_KIT_ROOT"} | {"AI_COMPANY_KIT_CODE": str(code)}
+    env = {k: v for k, v in os.environ.items() if k != "AI_COMPANY_KIT_ROOT"}
     r = subprocess.run([sys.executable, str(SKILLS / W), "new", "--id", "x", "--group", "g", "--title", "t", "--by", "b", "--order", "o.json"], capture_output=True, text=True, env=env, cwd=code)
     assert r.returncode != 0 and "記録は書いていません" in r.stderr and not list(code.iterdir())
 
 
-def test_prs_of_the_rule_repository_are_merged_by_the_owner(shop):
-    """指示書のリポジトリのPRは、どのファイルでも、AIがマージしない。検査は、商品のコードの検査ではなく、指示書の検査を動かす。"""
+def test_other_repositories_are_checked_as_products(shop):
+    """記録のリポジトリのほかのリポジトリは、どれも事業のリポジトリとして、コードの検査を受ける。承認がそろえば、担当がマージできる。"""
     b, run, r = shop
-    b.env = {"AI_COMPANY_KIT_CODE": str(r)}  # 記録とは別のリポジトリを、指示書のリポジトリとして使う
     start(b), approve(b, r), to(b, "決定")
     git(b.root, "push", "-q", "-u", "origin", "HEAD")
-    assert "本人がマージするファイルを含むため、マージしません：b.txt" in run("merge", "--number", "1", code=2, where=r)
-    assert "本人にマージを頼んでください" in run("check", "--number", "1", where=r)
-    out = b.run(IN, "run", "--base", "origin/main", "--repo", r)
-    assert "鍵と個人情報（指示書のリポジトリ）" in out and "機械の検査なし：b.txt" in out and "コードの検査" not in out
+    out = b.run(IN, "run", "--base", "origin/main", "--repo", r, code=None)
+    assert "鍵と個人情報（事業のリポジトリ）" in out and "コードの検査" in out
 
 
 def test_commits_to_a_public_repository_must_hide_the_address(gitbox):
@@ -1354,7 +1376,7 @@ def test_identity_is_switched_to_the_hidden_address(gitbox, tmp_path):
 
 
 def test_identity_stops_at_a_repository_of_someone_else(gitbox, tmp_path):
-    """書き込む権限のないリポジトリ（ほかの人のリポジトリを、そのまま加えたとき）では、作業の最初に止まる。名義がすでに隠す用でも止まる。"""
+    """書き込む権限のないリポジトリでは、名義を切り替える前に止まる。名義がすでに隠す用でも止まる。"""
     b, gh = gitbox, tmp_path / "bin" / "gh"
     gh.parent.mkdir()
     gh.write_text(GH % ('{"id": 123, "login": "me"}', '{"owner": {"id": 1, "login": "author", "type": "User"}, "permissions": {"push": false, "pull": true}}')), gh.chmod(0o755)
@@ -1363,7 +1385,7 @@ def test_identity_stops_at_a_repository_of_someone_else(gitbox, tmp_path):
         if mail:
             git(b.root, "config", "user.email", mail)
         out = b.run(IN, "identity", "--repo", b.root, code=2)
-        assert "書き込む権限がありません" in out and "フォーク" in out
+        assert "書き込む権限がありません" in out and "本人のアカウントのリポジトリか" in out
     gh.write_text(GH % ('{"id": 123, "login": "me"}', '{"owner": {"id": 1, "login": "author", "type": "User"}}'))
     assert "書き込む権限がありません" in b.run(IN, "identity", "--repo", b.root, code=2)  # 権限が読めないときも、進めない
 

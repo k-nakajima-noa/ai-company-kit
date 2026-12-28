@@ -348,7 +348,7 @@ def test_inspection_reads_every_commit_and_odd_names(gitbox):
 
 
 def test_inspection_runs_tests_side_by_side(box):
-    box.env = {"AI_COMPANY_KIT_CODE": str(box.root)}  # テストは、指示書とプログラムのある場所のものを動かす
+    box.env = {"AI_COMPANY_KIT_CODE": str(box.root)}  # テストは、プラグインのリポジトリのものを動かす
     box.put("tests/test_a.py", "def test_a():\n    assert True\n")
     assert "test_a.py 1 passed" in box.run(IN, "tests")
     box.put("tests/test_b.py", "def test_b():\n    assert False\n")

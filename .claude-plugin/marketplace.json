@@ -1,0 +1,15 @@
+{
+  "name": "ai-company-kit",
+  "owner": {
+    "name": "k-nakajima-noa",
+    "url": "https://github.com/k-nakajima-noa"
+  },
+  "description": "ゼロから新しい事業を立ち上げるための、AIの手順書とプログラム。",
+  "plugins": [
+    {
+      "name": "ai-company-kit",
+      "source": "./",
+      "description": "CEO、担当、検品の手順書（スキル18件）と、検品と単純作業のエージェント。"
+    }
+  ]
+}

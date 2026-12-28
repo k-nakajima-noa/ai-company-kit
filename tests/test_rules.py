@@ -1,4 +1,4 @@
-"""指示書、スキル、記録が、今のリポジトリの中で整合しているか。"""
+"""手順書、エージェント、記録が、今のリポジトリの中で整合しているか。"""
 import json
 import os
 import re
@@ -16,7 +16,7 @@ def run(script, *args, **env):
     return subprocess.run([sys.executable, str(SKILLS / script), *args], capture_output=True, text=True, env=os.environ | env)
 
 
-DATA = {"AI_COMPANY_KIT_ROOT": str(TEMPLATE)}  # 指示書のリポジトリには記録がないため、最初に置くファイルを記録の場所として使う
+DATA = {"AI_COMPANY_KIT_ROOT": str(TEMPLATE)}  # プラグインのリポジトリには記録がないため、最初に置くファイルを記録の場所として使う
 def test_lint():
     r = run("rule-fix/scripts/rules.py", "lint", **DATA)
     assert r.returncode == 0, r.stdout
@@ -46,12 +46,12 @@ def copy(tmp_path):
 
 
 @pytest.mark.parametrize("line, message", [
-    ("mkt-99-none を使う。", "存在しないスキル"), ("`python3 .claude/skills/ideas/scripts/none.py`", "実行するファイルがありません"), ("`ideas.py delete --id x`", "delete という命令はありません"), ("`ideas.py check --name x`", "--name という指定はありません"),
+    ("mkt-99-none を使う。", "存在しないスキル"), ("`python3 <このスキルのフォルダ>/scripts/none.py`", "ファイルがありません：<このスキルのフォルダ>/scripts/none.py"), ("`python3 <このスキルのフォルダ>/../legal/scripts/none.py`", "ファイルがありません"), ("`python3 skills/ideas/scripts/ideas.py check`", "リポジトリの中の場所で書いています"), ("`ideas.py delete --id x`", "delete という命令はありません"), ("`ideas.py check --name x`", "--name という指定はありません"),
     ("`validation.py tally --stop 1`", "--stop という指定はありません"), ("利用者に聞く。", "使わない言葉"), ("`references/none.md`", "ファイルがありません"),
     ("実在の個人の連絡先や問い合わせの本文を、リポジトリ、記録、説明資料に入れない。", "同じ文が"),
 ])
 def test_lint_finds_broken_rules(copy, line, message):
-    f = copy / ".claude/skills/ideas/SKILL.md"
+    f = copy / "skills/ideas/SKILL.md"
     f.write_text(f.read_text(encoding="utf-8") + f"\n{line}\n", encoding="utf-8")
     r = run("rule-fix/scripts/rules.py", "lint", AI_COMPANY_KIT_CODE=str(copy), AI_COMPANY_KIT_ROOT=str(copy / "template"))
     assert r.returncode == 1 and message in r.stdout, r.stdout
@@ -60,7 +60,7 @@ def test_lint_finds_broken_rules(copy, line, message):
 def test_uses_and_rejections(copy):
     env = {"AI_COMPANY_KIT_CODE": str(copy), "AI_COMPANY_KIT_ROOT": str(copy / "template")}
     out = run("rule-fix/scripts/rules.py", "uses", "--word", "owner_record", **env).stdout
-    assert all(k in out for k in ("指示書とスキル\t", "スクリプト\t", "テストと試験の題材\t"))
+    assert all(k in out for k in ("決まりと手順書\t", "スクリプト\t", "テストと試験の題材\t"))
     out = run("rule-fix/scripts/rules.py", "uses", "--word", "予約サービス", **env).stdout
     assert "記録\trecords/sample-review.json" in out  # 記録は、記録の場所から読む
     d = json.loads((copy / "template/records/sample-review.json").read_text()) | {"id": "w", "title": "別の作業"}
@@ -87,22 +87,25 @@ def test_legal_fact_count_in_skill():
 
 def test_only_owner_can_merge_rules():
     m = load("work-record/scripts/pr.py")
-    for f in ("CLAUDE.md", "README.md", ".claude/lib/ops.py", ".github/workflows/x.yml", "project/instructions.md", "tests/a.py", "records/page.json", "template/records/a.json", "LICENSE", ".operation-data", ".noreply-only"):
+    for f in ("CLAUDE.md", "README.md", ".claude/skills/a/SKILL.md", ".github/workflows/x.yml", "project/instructions.md", "tests/a.py", "records/page.json", "template/records/a.json", "LICENSE", ".operation-data", ".noreply-only"):
         assert m.OWNER_ONLY.match(f), f
-    assert not m.OWNER_ONLY.match("business/x/CLAUDE.md") and not m.OWNER_ONLY.match("records/a.json")
+    assert not m.OWNER_ONLY.match("business/x/CLAUDE.md") and not m.OWNER_ONLY.match("records/a.json") and not m.OWNER_ONLY.match("knowledge/automation.json")
+    over = {re.search(r'"(\w+\.json)"', line).group(1) for p in sorted(SKILLS.glob("*/scripts/*.py")) for line in p.read_text(encoding="utf-8").splitlines() if "ops.merged(" in line}
+    assert over == {"limits.json", "laws.json", "avoid.json"}  # 検査の初めの値を、記録のリポジトリの側で直せるファイル。AIが検査を緩めないよう、本人だけがマージする
+    assert all(m.OWNER_ONLY.match(f"knowledge/{f}") for f in over)
 
 
-def test_setup_blocks_push_to_main(tmp_path):
-    """project/setup.sh の仕掛けが、mainへの直接pushだけを止める。"""
-    hook = re.search(r"<<'HOOK'\n(.*?)\nHOOK", (REPO / "project/setup.sh").read_text(), re.S).group(1)
+def test_hook_blocks_push_to_main(tmp_path):
+    """pushの前の仕掛け（skills/inspection/assets/pre-push）が、mainへの直接pushと、鍵の入ったcommitを止める。"""
+    tool = SKILLS / "inspection/scripts/inspection.py"
     f = tmp_path / "pre-push"
-    f.write_text(hook)
+    f.write_text((SKILLS / "inspection/assets/pre-push").read_text(encoding="utf-8").replace("@INSPECTION@", str(tool)))
     biz = tmp_path / "biz"
-    biz.mkdir(), (tmp_path / "ai-company-kit").symlink_to(REPO)  # 事業のリポジトリの隣に、指示書のリポジトリがある形
+    biz.mkdir()
     git = lambda *a: subprocess.run(["git", "-C", str(biz), "-c", "user.name=t", "-c", "user.email=t@t.invalid", *a], check=True, capture_output=True)  # noqa: E731
     git("init", "-q", "-b", "claude/a"), (biz / "a.txt").write_text("a\n"), git("add", "-A"), git("commit", "-qm", "a")
     sha = lambda: subprocess.run(["git", "-C", str(biz), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()  # noqa: E731
-    push = lambda ref, at=None: subprocess.run(["sh", str(f)], input=f"refs/heads/x {at or sha()} {ref} 0\n", text=True, capture_output=True, cwd=biz)  # noqa: E731
+    push = lambda ref, at=None, hook=f: subprocess.run(["sh", str(hook)], input=f"refs/heads/x {at or sha()} {ref} 0\n", text=True, capture_output=True, cwd=biz, env=os.environ | DATA)  # noqa: E731
     for ref, code in (("refs/heads/main", 1), ("refs/heads/master", 1), ("refs/heads/claude/a", 0), ("refs/heads/claude/main", 0)):
         assert push(ref).returncode == code
     (biz / "a.txt").write_text("sk_live_" + "a" * 24), git("add", "-A"), git("commit", "-qm", "b"), (biz / "a.txt").write_text("a\n"), git("add", "-A"), git("commit", "-qm", "c")
@@ -116,3 +119,25 @@ def test_setup_blocks_push_to_main(tmp_path):
     assert push("refs/heads/other").returncode == 0  # UTF-8でないファイルがあっても、鍵があるとは言わない
     r = push("refs/heads/other", "1" * 40)
     assert r.returncode == 1 and "調べられませんでした" in r.stderr
+    gone = tmp_path / "old"
+    gone.write_text((SKILLS / "inspection/assets/pre-push").read_text(encoding="utf-8").replace("@INSPECTION@", str(tmp_path / "moved" / "inspection.py")))
+    r = push("refs/heads/other", hook=gone)  # プラグインの場所が変わって、検査のプログラムがなくなったら、調べずに通さない
+    assert r.returncode == 1 and "inspection.py guard" in r.stderr
+    assert push("refs/heads/main", hook=gone).returncode == 1
+
+
+def test_plugin_manifest_lists_this_repository():
+    """プラグインの定義が、このリポジトリの一番上を指し、版の番号を持たない。版の番号を書くと、番号を上げるまで、更新が使う人に届かない。"""
+    plugin = json.loads((REPO / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+    market = json.loads((REPO / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
+    assert plugin["name"] == "ai-company-kit" and "version" not in plugin
+    assert [(p["name"], p["source"]) for p in market["plugins"]] == [("ai-company-kit", "./")]
+    assert not (REPO / "CLAUDE.md").exists() and not (REPO / ".claude").exists() and not (REPO / "bin").exists()  # 一番上の CLAUDE.md は読み込まれない。bin/ があると、入れられない場所がある
+
+
+def test_readme_names_the_skills_that_start_everything():
+    """Project instructions に入れる文が、CEOと担当が最初に読み込むスキルを、実在する名前で指している。"""
+    text = (REPO / "README.md").read_text(encoding="utf-8")
+    block = text[text.index("### Project instructions に入れる文"):text.index("## 自分用に変える所")]
+    for name in ("ceo", "work-record"):
+        assert f"ai-company-kit:{name}" in block and (SKILLS / name / "SKILL.md").is_file()

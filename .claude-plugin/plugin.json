@@ -1,0 +1,12 @@
+{
+  "name": "ai-company-kit",
+  "description": "ゼロから新しい事業を立ち上げるために、AIが仕事を分け、進め、確かめるための手順書（スキル）とプログラム。CEO（Projectsの会話）が仕事を渡し、担当（スレッド）が調査、案出し、需要の確認、設計、開発、公開、集客、営業、問い合わせ、改善を行い、検品が確かめる。日本語で書かれ、日本で事業をする人に向けて作られている。費用の上限の初期値はゼロ。",
+  "author": {
+    "name": "k-nakajima-noa",
+    "url": "https://github.com/k-nakajima-noa"
+  },
+  "homepage": "https://github.com/k-nakajima-noa/ai-company-kit",
+  "repository": "https://github.com/k-nakajima-noa/ai-company-kit",
+  "license": "MIT",
+  "keywords": ["business", "startup", "research", "validation", "marketing", "sales", "skills", "japanese"]
+}

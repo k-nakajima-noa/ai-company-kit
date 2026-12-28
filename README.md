@@ -1,6 +1,6 @@
 # ai-company-kit
 
-ゼロから新しい事業を立ち上げるために、AIがどう仕事を分け、進め、確かめるかを決めるリポジトリ。ClaudeのProjectsに追加して使う。
+ゼロから新しい事業を立ち上げるために、AIがどう仕事を分け、進め、確かめるかを決めた、Claude のプラグイン。ClaudeのProjectsで使う。
 
 - **CEO**：Projectsの会話にいるClaude。仕事を分けて渡し、結果を承認するか差し戻す。
 - **担当**：スレッドにいるClaude。1つの仕事を最初から最後まで行う。
@@ -10,89 +10,98 @@
 
 - **日本語で書かれ、日本で事業をする人に向けて作られている。** 法律の一覧は日本の法律で、金額は円、消費税は日本の税率、日付は日本時間で扱う。日本の外の法律は調べない。
 - **法律の一覧は、確かめる所を見つける手がかりで、法律の助言ではない。** 判断に迷うものは、専門家に確かめる。
-- **作ったばかりで、実際の事業を最後まで通した実績は、まだない。** プログラムは自動のテストで確かめている。需要の確認で登録を受け取る部品（Cloudflare Workers と D1 を使う）は、実際の Cloudflare では、まだ動かしていない。
+- **作ったばかりで、実際の事業を最後まで通した実績は、まだない。** プログラムは自動のテストで確かめている。需要の確認で登録を受け取る部品（Cloudflare Workers と D1 を使う）は、実際の Cloudflare では、まだ動かしていない。プラグインとして入れた状態で、実際のProjectsのスレッドを最後まで動かした確認も、まだない。
+- **動かした環境のgitの全体の設定を、1つ変える。** 作業の記録を始める命令は、フックの置き場所（`core.hooksPath`）が決まっていない環境では、`~/.config/ai-company-kit/githooks/` に仕掛け（pre-push）を置き、gitの全体の設定にその場所を入れる。この仕掛けは、その環境にある全てのリポジトリで、main と master への直接のpushと、鍵か本人の値の入ったcommitのpushを止める。Claude のクラウド環境では、その環境の中だけで効く。自分のパソコンで動かすと、自分のほかのリポジトリのpushにも効く。やめるときは `git config --global --unset core.hooksPath` を動かす。フックの置き場所がすでに決まっている環境では、設定を変えない。
 - **PRは受け付けない。** 不具合と要望は、Issueに書く。直すのは、このリポジトリの持ち主の側で行う。
 
 ## 要るもの
 
 - Claude のProjectsを使えるプラン。Projectsは公開ベータで、Pro、Max、Ultra のプランに順番に提供されている。
 - GitHubのアカウントと、Claude とGitHubの連携。
-- 動かす場所は、Claude のクラウド環境（Linux）。Windows では動かない。手元のパソコンで検査とテストを動かすなら、Linux か macOS で、Python 3.12 以上、pytest、Node.js 22.5 以上、git が要る。
+- 動かす場所は、Claude のクラウド環境（Linux）。Python 3.12 以上と git が要る。
 
-## リポジトリは2つに分けて使う
-
-### 指示書のリポジトリ（このリポジトリをフォークしたもの。公開）
+## 入るもの
 
 | 置き場所 | 中身 |
 |---|---|
-| `project/instructions.md` | Projectsの「Project instructions」に入れる文。CEOの進め方、本人への聞き方、承認の条件 |
-| `project/setup.sh` | クラウド環境の「Setup script」に入れる内容。mainへの直接pushと、鍵か本人の値の入ったcommitのpushを止める |
-| `CLAUDE.md` | 全担当が守ること。1つの作業の始め方から終え方まで |
-| `.claude/skills/<名前>/SKILL.md` | 仕事ごとの手順と、判断の基準 |
-| `.claude/skills/<名前>/scripts/` | 計算、集計、検査、ひな形の作成。Pythonの標準ライブラリだけで動く |
-| `.claude/skills/<名前>/references/`、`assets/` | 必要なときだけ読む資料と、ひな形 |
-| `.claude/skills/<名前>/evals/` | スキルの効き目を試す題材 |
-| `.claude/agents/` | 検品と、量のある単純作業の指示書 |
-| `.claude/lib/ops.py` | スクリプトの共通部品 |
-| `tests/` | スクリプトの自動テスト |
-| `template/` | 記録のリポジトリを新しく作るときに、最初に置くファイル |
-| `.github/workflows/check.yml` | PRのたびに、GitHubの側で動く検査（鍵と名義、指示書、全てのテスト） |
-| `.noreply-only` | 公開するリポジトリの印。あると、pushの前の検査が、commitの名義がGitHubの隠す用のアドレスかを調べる。フォークも公開されるので、消さない |
+| `skills/ceo/` | CEOの進め方。本人への聞き方、仕事の渡し方、承認の条件 |
+| `skills/work-record/` | 全ての担当と検品が守る決まりと、1つの作業の始め方から終え方まで。作業の記録、PR、説明資料のページ |
+| `skills/<名前>/SKILL.md` | 仕事ごとの手順と、判断の基準（調査、案出し、需要の確認、法律、設計、開発、公開、集客、営業、問い合わせ、お金、改善、自動化、検品、決まりの修正、量のある単純作業） |
+| `skills/<名前>/scripts/` | 計算、集計、検査、ひな形の作成。Pythonの標準ライブラリだけで動く |
+| `skills/<名前>/references/`、`assets/` | 必要なときだけ読む資料と、ひな形 |
+| `agents/` | 検品と、量のある単純作業のエージェント |
+| `lib/ops.py` | スクリプトの共通部品 |
+| `template/` | 記録のリポジトリに、最初に置くファイル |
 
-### 記録のリポジトリ（自分で作る。非公開）
+プラグインの中のファイルは、使う人の側では書き換えられない。作業の記録と事業の中身は、使う人が自分で作る非公開のリポジトリ（記録のリポジトリ）に置く。
 
-| 置き場所 | 中身 |
+| 記録のリポジトリの置き場所 | 中身 |
 |---|---|
 | `.operation-data` | 記録のリポジトリの印。プログラムが、記録を書く場所を探すのに使う |
+| `CLAUDE.md` | このリポジトリだけの決まり。本人の指摘から足していく |
 | `records/` | 作業の記録。1つの作業が1ファイル。説明資料のページは、ここから作る |
 | `business/` | 調査、商品の案、事業ごとの需要の確認・法律・集客・営業・お金の記録。営業で断られた会社の一覧（`refused.json`）は、全ての事業で共通に使う |
+| `knowledge/` | 操作ごとの自動化の方法（`automation.json`）と、確かめ直した媒体の上限や法律の一覧 |
 | `dist/` | 説明資料のページと、営業や案内の宛先など、その場で使うもの。GitHubには入れない |
-| `knowledge/automation.json` | 操作ごとの自動化の方法と、確かめた日 |
 
 商品のコードと設計書は、事業ごとの別のリポジトリに置く。
 
 ## 最初の設定
 
-上から順に行う。
+上から順に行う。画面の名前は、Claude の側で変わることがある。
 
-1. **このリポジトリを、自分のアカウントにフォークする。** GitHubでこのリポジトリのページを開き、右上の「Fork」を押し、「Create fork」を押す。元のリポジトリを、そのままProjectに加えない。AIは、指示書を直すときに、加えられたリポジトリへブランチを送り、PRを作る。元のリポジトリには書き込めないため、作業がそこで止まる。
-2. **フォークで、GitHubの側の検査を動くようにする。** フォークの「Actions」のタブを開き、「I understand my workflows, go ahead and enable them」を押す。
-3. **フォークの main を守る。** フォークの「Settings」、「Rules」、「Rulesets」の順に開き、「New ruleset」から「New branch ruleset」を選ぶ。Ruleset name に `main` と入れ、Enforcement status を「Active」にする。Target branches の「Add target」から「Include default branch」を選ぶ。「Restrict deletions」「Block force pushes」「Require a pull request before merging」「Require status checks to pass」をオンにし、status checks に `check` を加えて、「Create」を押す。Setup script が止めるのは、クラウド環境からのpushだけのため、GitHubの側でも守る。
-4. **記録のリポジトリを作る。** GitHubで、非公開のリポジトリを1つ作り、`template/` の中身を、そのまま一番上に置く。無料のプランでは、非公開のリポジトリに 3 の設定は使えない。記録のリポジトリの main は、Setup script が守る。
-5. **Projectを作り、2つのリポジトリを加える。** https://claude.ai/code でProjectを作る。「Project settings」の「Environment」にある「Repositories in every thread」に、フォークと、記録のリポジトリを加える。記録のリポジトリを加え忘れると、プログラムは記録を書かずに止まり、加えるように表示する。
-6. **Project instructions を入れる。** 「Project settings」の「General」にある「Project instructions」に、`project/instructions.md` の全文を入れる。
-7. **モデルを選ぶ。** 同じ「General」で、Coordinator（会話）と Threads（スレッド）のモデルを選ぶ。指示書は、考える仕事を全て Opus で行う前提で書かれている。
-8. **Setup script を入れる。** Projectでスレッドを1つ立て、次の文を送る。出てきたカードの中身が `project/setup.sh` と同じことを見て、許可する。
-
-   ```text
-   指示書のリポジトリの project/setup.sh の全文を、このクラウド環境の Setup script に入れる変更案を出してください。ほかの設定は変えないでください。
-   ```
-
-   カードが出ないときは、スレッドの題名の横の「⋯」から「Edit environment」を押し、「Setup script」に `project/setup.sh` の全文を貼って、「Save changes」を押す。入れないと、作業の記録を作る命令が止まる。
-9. **会話に、最初の文を送る。** Projectの会話に、次の文を送る。`＿＿` には、調べてほしい分野を書く。決めていなければ「決めていない」と書く。
+1. **プラグインを入れる。** https://claude.ai/plugins を開き、「Add」から「Add marketplace」を選び、`k-nakajima-noa/ai-company-kit` と入れる。一覧に出た「ai-company-kit」を加え、オンになっていることを確かめる。Claude Code のCLIから入れるときは、`/plugin install ai-company-kit --marketplace k-nakajima-noa/ai-company-kit` を動かす。
+2. **記録のリポジトリを作る。** https://github.com/new を開き、Repository name に好きな名前を入れ、「Private」を選び、「Add a README file」をオンにして、「Create repository」を押す。README を入れるのは、空のリポジトリにはPRを作れないため。
+3. **Claude に、そのリポジトリを使わせる。** https://github.com/settings/installations を開き、Claude の「Configure」を押す。Repository access が「All repositories」なら、何も変えずに閉じる。「Only select repositories」なら、一覧に 2 のリポジトリを加えて「Save」を押す。
+4. **Projectを作り、リポジトリを加える。** https://claude.ai/code でProjectを作る。「Project settings」の「Environment」にある「Repositories in every thread」に、2 のリポジトリを加える。
+5. **Project instructions を入れる。** 「Project settings」の「General」にある「Project instructions」に、下の「Project instructions に入れる文」の全文を入れる。
+6. **モデルを選ぶ。** 同じ「General」で、Coordinator（会話）と Threads（スレッド）のモデルを選ぶ。手順書は、考える仕事を全て Opus で行う前提で書かれている。
+7. **会話に、最初の文を送る。** Projectの会話に、次の文を送る。`＿＿` には、調べてほしい分野を書く。決めていなければ「決めていない」と書く。
 
    ```text
-   ゼロから新しい事業を立ち上げます。調べてほしい分野は、＿＿です。最初の調査を始める前に、私に聞くことを聞いてください。
+   ゼロから新しい事業を立ち上げます。調べてほしい分野は、＿＿です。最初の設定を済ませてから、最初の調査を始める前に、私に聞くことを聞いてください。
    ```
 
-   CEOは、検索の許可と、月の利益の目標を聞いてから、最初の調査をスレッドに渡す。説明資料のページは、最初の作業の中で担当が作り、アドレスを記録のリポジトリの `records/page.json` に書く。
+   CEOは、最初に、記録のリポジトリへ最初に置くファイルと、作業の説明資料のページを、担当に作らせる。できたPRのリンクが届くので、開いて「Merge pull request」を押す。その後、検索の許可と、月の利益の目標を聞いてから、最初の調査をスレッドに渡す。
+
+### Project instructions に入れる文
+
+```text
+この文は、Projectsの会話にいるClaude（CEO）と、各スレッドのClaude（担当）の両方に届く。自分がどちらかを確かめ、自分の節に従う。「本人」は、このProjectsの持ち主を指す。
+
+# 全員
+- 思考も文も、日本語の丁寧語だけにする。
+- 目的は、作るものの案出しから始めて、ゼロから新しい事業を立ち上げ、売上を出すこと。本人がすでに進めている事業は対象にしない。
+- 何をやるかは本人が決める。CEOも担当も決めない。
+- 道具とサービスは、自分で作るか、Claude と GitHub に元々ある機能を使う。お金はかけない。CEO、担当、検品は、本人が契約しているClaudeのプランの中で動く。
+- 本人が方向だけを示したときは、範囲を勝手に絞らず、必要なものを全て洗い出す。
+- 専門の知識が要る判断は、本人に聞かず、公式の資料と研究で調べて決める。
+- 使ってよい権限は、本人が許可したものだけ。技術的にできる操作でも、許可がなければ行わない。
+- スキルの一覧に、プラグイン ai-company-kit のスキルがないときは、作業を始めずに、プラグインが入っていないことを本人に伝える。
+
+# CEO（Projectsの会話）
+最初に、プラグイン ai-company-kit の ceo のスキル（一覧では ai-company-kit:ceo）を読み込み、それに従う。
+
+# 担当（スレッド）
+最初に、プラグイン ai-company-kit の work-record のスキル（一覧では ai-company-kit:work-record）を読み込み、それに従う。CEOの節の仕事はしない。
+
+# このProjectsだけの決まり
+まだない。
+```
 
 ## 自分用に変える所
 
-次は、このリポジトリを作った人の使い方に合わせた、初めの値。変えてよい。
+次は、このプラグインを作った人の使い方に合わせた、初めの値。
 
-| 決まり | 書いてある所 |
+| 決まり | 変え方 |
 |---|---|
-| 思考も文も、日本語の丁寧語だけにする | `project/instructions.md` の「全員」と、`CLAUDE.md` の「判断の基準」 |
-| 本人は、スマートフォンで、届いた文だけを読む | `project/instructions.md` の「本人に送る文」 |
-| 同時に進めるスレッドは2つまで。スレッドのモデルはOpus | `project/instructions.md` の「仕事の分け方」 |
-| 本人への質問の選択肢は6つまで | `.claude/skills/work-record/scripts/record.py` の、選択肢の数を調べる行 |
-| 指示書に書かない言葉と、言い換え | `.claude/skills/rule-fix/references/avoid.json` |
-| 画面を決めるときに参考にするサイト | `.claude/skills/product-design/references/screens.md` の「参考にするサイト」 |
+| 思考も文も、日本語の丁寧語だけにする | Project instructions の「全員」を直す |
+| 本人は、スマートフォンで、届いた文だけを読む。同時に進めるスレッドは2つまで。スレッドのモデルはOpus | Project instructions の「このProjectsだけの決まり」に、違う所だけを書く |
+| 担当と検品の決まり | 記録のリポジトリの `CLAUDE.md` の「このリポジトリだけの決まり」に、違う所だけを書く |
+| 決まりに書かない言葉と、言い換え。媒体の上限。法律の一覧 | 記録のリポジトリの `knowledge/avoid.json`、`knowledge/limits.json`、`knowledge/laws.json` に、直す項目だけを書く。同じ名前の項目が、プラグインの初めの値に優先する。検査の基準が変わるため、AIはマージせず、本人がマージする |
+| 本人への質問の選択肢は6つまで。画面を決めるときに参考にするサイト | 変えられない（プログラムと手順書の中にある）。要望は、Issueに書く |
 
-`project/instructions.md` を変えたら、Project instructions に入れ直す。
-
-## このリポジトリに入っていないスキル
+## このプラグインに入っていないスキル
 
 手順書は、次のスキルの名前を挙げる。環境に入っていれば使い、入っていなければ、手順書に書かれたことを担当が自分で行う。
 
@@ -102,13 +111,14 @@
 | `frontend-design` | Claude に元々ある |
 | `mobile-01-setup` から `mobile-06-release`、`review-typescript`、`review-python`、`review-go`、`review-security`、`review-performance`、`review-refactoring`、`logging-design`、`lp-structure`、`aiseo-writing`、`llmo-audit`、`business-review` | 公開されていない。同じ名前のスキルを自分で用意すれば、使われる |
 
-## 検査とテストの動かし方
+## このプラグインを開発するとき
 
-フォークの一番上で動かす。指示書の検査は、記録の場所として `template/` を指定する。
+このリポジトリの一番上で動かす。Python 3.12 以上、pytest、Node.js 22.5 以上、git が要る。記録の場所として、`template/` を指定する。
 
 ```text
-AI_COMPANY_KIT_ROOT="$PWD/template" python3 .claude/skills/rule-fix/scripts/rules.py lint
-python3 -m pytest -q tests
+claude plugin validate .
+AI_COMPANY_KIT_ROOT="$PWD/template" python3 skills/rule-fix/scripts/rules.py lint
+AI_COMPANY_KIT_ROOT="$PWD/template" python3 skills/inspection/scripts/inspection.py tests
 ```
 
-テストは、1つずつ動かすと約8分、GitHubの側の検査では約3分かかる。
+テストは、GitHubの側の検査では約3分かかる。`.noreply-only` は、公開するリポジトリの印。あると、pushの前の仕掛けが、commitの名義がGitHubの隠す用のアドレスかを調べる。
